@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Modelo C4: guia interativo de arquitetura de software | Franklem</title>
+  <meta name="author" content="Franklin Leandro Martins">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAtGVYSWZJSSoACAAAAAYAEgEDAAEAAAABAAAAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAEwIDAAEAAAABAAAAaYcEAAEAAABmAAAAAAAAAEgAAAABAAAASAAAAAEAAAAGAACQBwAEAAAAMDIxMAGRBwAEAAAAAQIDAACgBwAEAAAAMDEwMAGgAwABAAAA//8AAAKgBAABAAAAIAAAAAOgBAABAAAAIAAAAAAAAACR/tRfAAAACXBIWXMAAAsTAAALEwEAmpwYAAADmklEQVRIid1VS4hcRRQ9t6rep6cTBzP5qglENCpugiGLbASXUePEmeDOhbpRVyIu3BkDbgQRd4oIkhAdITG0wSQEN8kEVJhg/KEkqAyEoGMiE3XGnn5VdcN9r+f9+s0EF7PJbeh+faveOXXP/RTFcYyVNLWi6LgVCEz+5JyVH5YvrdDt4YERenmnVkqc8iGQLJJskX/i7PvEDc/iWh3R2+fdt1dVnSCDztHvH6HOuLl3I7wnJSBCASIwF5uJSs9CoGJ675z75g+v9CBBCf3BdXR8XG9dg94ciNjxwClyywJJ2aMWvX7a7Z90xhTSFwQMGI3uAravp84+s2UYdgGaFiGpgKsEnQWmEMb0xlm3f9JGAfnGHBgl6A9tpOPj5o7bkPSgCMr0ZcilTvEKWTLBSNOBM/61SRcF/Qw1EHR72LmJOmNm02rYFF2HdOka/9PlLM9l3BzCM9oBffSzO3DORYG4fZr/BoJdd9GxvWbDKiRJuhBj4nt+9mTyX5Kmtq59XagwSKuoFGqd4MUdesPtWPgXWsPE9P6Uf/60XTuErcNkq4cqm/NoBZi3+G2WddOmgoAc4AEN06J3vvQvfZHsulNN7NEjEYRA0aA+zqMd4vd5Gu8kv3gEph9EM0GaL4rCNF1nk4c3q6NPmrWrwIkUSV8KKh68h4pw5W966jM7dYVziWoylQg0IaRXTri3vraPbFFHxsyaWCpVKXBWd5SGmKJYRhji16sY/TT5YYbjAKVeWSICBr16StB3360+HjXDERbSWpI3K+KwZ4qG6KcZ3nvEXvyL41C0KltWu/1g8vtgc9tduuYfu0d/MqrbGtZLMlDo0i9vUcbQd5f5iaN2eraEXu1BbUydoNu1++5TBx/XsQZ5zPbw5pS/3pX2ziZBzkOEzkU/fX1RmVp7VwkKica2qcN7dKBgLYIQc/P44IKbmS/mW+V9JYW/TPk25ODRbSpsyXQzad8SEAXQBmEaQc18OuD66AOr3EhgrYz3vGkdywGdh8sjaJKiLF1u1HijqeqSCVCwZdZUiPQ/r0zBkLxFODONP+c4y/BSxgM8fNM72YLCNk1c4GdOJHJDYbmjFr7FW45uQsBotfDhef/055IRrZYdogOhNMpVEIgyLXp3yj930oKkh+U1qmIsYZX00xIEQyEOfeVfOGW1WkSv4mYjo0bU4KzuKDp5+zr/4wzPWTaqObFcPWJ5tg6GagZHxQqZWlF03AoENwDHxY0wqN5eVgAAAABJRU5ErkJggg==">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAAtGVYSWZJSSoACAAAAAYAEgEDAAEAAAABAAAAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAEwIDAAEAAAABAAAAaYcEAAEAAABmAAAAAAAAAEgAAAABAAAASAAAAAEAAAAGAACQBwAEAAAAMDIxMAGRBwAEAAAAAQIDAACgBwAEAAAAMDEwMAGgAwABAAAA//8AAAKgBAABAAAAtAAAAAOgBAABAAAAtAAAAAAAAAD/7m4EAAAACXBIWXMAAAsTAAALEwEAmpwYAAAgAElEQVR4nO19e7R1V1XfXnvvc86935cgYikooogaLYovWl9ULRY1hJiQQIhQcUgVGAi2VNGmUqAFheKLUqsivihFIJCEBAgJAQKEgEEiCIjysGKGKEIAJfmSe+85+9Gx1przN39z7XtpTrznj45xtvLl3HP2Xns95uM3H2uusLOzU22v7XXYVR/67fbaXlvi2F6f79pKju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115LUlju115NVWd/jq+36sqhA/jumL9DF/jj/Qn3Llb+Rn/TjGj2M1hhD42fx9fip+M6Z/4k+x4XEcxvyG/P74YP4xfU535D9T21W6WX/R5kMY04OVfsyP46vcsv054nNuI36BIUlX5c3xpnx7/Erfk15uH2QkceR6Qzh0otK/8qT1016hc1C0Lw1hHfRDnuBhqOokCprmji56uOMJxn3fSX+rMYxxCtIY0r/xM/UrziEvdv5sU0ADzqPOj8no+bm6rsYxdH3V1EMVal0vojaaEfkR5KHrm25g2j3scxwRD3eUTnoa8G8uLixqXkKZlEPumXyTqT1TzyEvyG3aEEA6+BFEox2Qntd1qMZh6If+tHlz0FfDWLVte/ySQ7oj79V1gABQ8o2cQUyRfskckwcvXyTZYRwbW0r0JBMwRnpr6qofqjD2v/X9i++6T3vrwRBbT8JkJJ4ItUxqXM/4H5k/sLQsr4kRfUfuisqdLKV0cQtGjFcieqWV/JCONjNDkgnpfpU3WdioWASTZKbKX6GF/J7cEWU4vUvEa5amKjelX2Cu/F3qRlVVwzCEsWpns6Fp77IzPv+dt/3mjd1idiRp/yOJQ6bGNICxm9KwVxaJIDzr6pSUX0FjZR5KDXX92DSzlz40XHC/cRiGOo4/UQ1Y0pGgLhKm3bUuNKpfB98OtybDjJdSmxcztmbFdKS1MXaWb3ILoIAsUDJxqWSyjvlZsmar6ffDIV0lMstfDtWqPj289D31775/bNtIu3ecOtaVHCS+TADyZ6dB0qiJa3nEwgjSrLWVmK+uq66PnfuDs8eH33+2vLWvx36sozYTxSY3Z3kEvWZCw0+BYIb8f5nzqUO5CQzP93BEl0mH41fquTYA+Y9u6Audnkk8rjrYtY9eGZLLqCFpYZtc4gbAI0Ycdeirat6ufvWNp376rdVsFqKKWWex1yKOsYRNNOlx5A4XQcZhtCpzbS5VEio5Z/Xb1BFkzJvw8nOac88Yl7f0baPDzm2EsYZiT0LYWkyfI/ASVaPfquStoRVs5uN3UNsMnqssKRPCYkWUudL6LOgXsFQUqOpR+8dDhdhqVjuhJBRa6KwXxzGOOQ0N0Ds1k14CcRWiQEmIqxrGen6X2QuuG376ratZG+9QUL8htSKzksbAiBAoBByotEHzB/2f1zfzQVptfSpUVZ20yU4TXnX+7CFfXa1uG9ssKERiJ6yPqWURinmHleK+TfOIvwKEshfpCdPgq2BPZ/1CCDWJhdgpURCYgEQfQmpOGOBB67agLJUFxEfWeZEX6G0GbGqj6a+w2fJL+3GY7YZfvW7109cOi3kzZnOvULbHrFZS99MI3TeCDBWlgdOYRBh/5HlSa9WWp66rVVedmFWvOqc5877D6raqbRLnimwREaVSRBsqRswyw/9A0N7bTyKeIclE9eA9A2NblSh42hCF/qLTpP3JSErlq1dD3AclMOcaUMolOKpim+hPYfcY6b6ezbvnve3gouvCYiZa5whD6NicYKCMrFkxHQr4M7dwF0wiwIZxHMm00dRh2VWnz+tXn78484x6dfvYCi+M0R4RQa32RbZG8v/ZNBeAcXqZqFEhIMSb/iQRWAE2CqszYFAVj2HQM2Iv0LrCXZKsKtUCHsjDHM2Tyo9jSJ61dLWln3FmQxhDGMbQ7jb/7R3VRdcNi9kYDTyPXKuNAVKbF3VK6RjMNUO+CxkJrSD8VLIgYo+2YTzohrsu6ssfPvvuL69We2PTOOeD+n/M4wCblP4iK8I5TEp6wYvBTZNbKsdofkSFP8J4wd9SNqfygKGXmqQ0WdmGVTiHW1WsGTyB5Z2mKX6ObowT4bnXdT/31mExq42GjzJ8jtmUNdEptCyYvLAw2QUI/ahPmY2SRhcpY1Xdbae+4hGzB37Z2O1HbZK00OAlvzHntHWdhDRp+iMJfK9rkqrKMsiEj0nsKaeyDmHKkGG7OTedRA06NeaNKe8dkPflnrknoitI8JY6jrVzsRtjCO3O+PPXLp9+fb+Y1YO1VaKyDaiV7AhilWFeILxe4RgsNZIunq9kZds67K+qe5wMVz5y/sB7V6vbhyYB3qifDJPz2PI0w4FA2CObf9LJ4o1ESyQlkj4ubOx8byjsKtMPttJCdNP5hntEb5a5mX4pNODlLKQgq0z0znRW/iPdPVSh2W2e/bb+6ddHT9eQdK4tQvj8aOwfTxzeaJSRmSEuIAJcK/qQ1bMNVaBrU1f7q/Fep1dXXjD7tnuNq/0xyoyMX5JuJhbDzLqFMoSmXqDUvJp3vPRyg1KxPG84w7wdIvhCwW9++IQNnTuEiBbfK/9k8swOUJqNCVYkUAcCUYDHVqEMa6jGdhGede3yGdf1i3ldzjixYrUxQApHOet3kt32bnHMpEnwmpkweJso48tOD6+/YP4tXxxlRkKghQWYWwAt6PKKhDV/JMl78dZrYIX0XSFPsr/VhkYyJOhiHimGQV08MDZEircKAaexm5e9vIc+5aHm9j1nGBgZxzBEbRKe8eblM9++XMxigC3bVp7aAKo3o1aynMqxMlXXJBPhKhRHEr4kj7XSVsQZdbW/rL7qruHqH5p/w92rbm9ICJQm2VCbVxCFAziy+cTz57EqbCWy/Yq7JQSobRLFHDmfuVfAN4oxGLfwR9dD0xpqpcNYJ4mlTAAvj866fDFkmTEPz7y2e/YfRpkhZMGDEEty0p/jBaSGr7KL2/GfSUDAf4tHOzKKDN3W1d5y/NovCq+9YP5VXziu9oe2zpCBQhOw7BVxqoRSNEDyReNp7L0UTZFjVk6XcKQDs2jvMWddhYidPOhnlsNnZlCIds3maBHqPWxKzVdokMZeH6dRwm620GLyRAQ6q572xuVz3tUv5nGkhkApwGjGmfexHHOyDxS5g4oMCG158NBY/Durw/6yut8XhSszZRxknAF9IPrC+eNBGViEEkSyakkRYJnv3AhH7NIgAEEADigIpB6PcAgKwCywhaQdg/mjAm0CVIi2dd0cD9Fcmviz6L+CjogzQt3u1D/3ptVz3tVlysg+UHVGuo4nKlsXcqxnrXgLfSoqzaNoIplnsRqrJlR7y+Eb7hGuftTivnetuoOoX1ysQP6j+tkjFkEzjCrZMHGejglDFhDWPsNqZf014r9YybGADvJzNkJcm5JRUop0tOtEbOpqNDg8GTlHiqGMLH1DRKBPe+PyuZEy6lFxhg2b7RL1MHuoeOyAtOAlRyV5dXSuM9QzSyH+mnDG+M33rF//yPm971J1q7Gpld1q9omravBggz9PkAOyeo4An9kzYI4C/O6BiPJ7JQIkG4qkh0CO1AEX/BOxkyVsDIIV5GEJH76jjNzT0GuDGKplx2ocxmGs62bR/MdrDp7zh6uEM6JjVEEJQSeaLVOORbj6GKOylsEF2pSpVJSa0RMAWn4s0fqsDnsH1T//4vqKh7dfcnLslmMT4yYYBnOeRUfZUa3yktUWOiF+RZ4Mmw5DcQo6dDkQsfACneC+mgXGvqaJGASQniM9I58Kd6pmDgi04HypHKgNIYVf7R2izIboCm8XzUXXHPxixBnRB2rZbsB/lixiMSmKbtzRq7njSWOa/SjT6ihR3EbZLYP1Mmk9a8LewfgdX9q+7pGze+4M3WpoIgIlSEkrU4gouKTkT8o/BCPL/JcQOP/leWV6j8kFdN3zrGvG9wyyvnijRU/cS2D2ZrJk/EGyx4L11tcsN+qqndc/e83qF9/V7UTKsCxbexskH/lXiFZDnVNJN+EhJRHq0jgyS5lVQD2b1dXewfDALw2vfURz952hjwmhCgmdCowIXzyOUPBC7UCahSGotrLwLaw90k6F0heVRfFi3O+hYgVkkN1x2TlxuFVoHQNxZz+euFt0uYfsq1NkzM4zapiEEERP8hg2i+an3rD6pT+K2qTPMkPmHcBzCjuNDdT3uiFr5VD/qxEmxLcZh8lqDQ/68tlrzmu+aN53qyEZrYj0e4AoQ1HnWV4V+5r8TVCsmX1EtWgb2ic4SrWrpo1Y+tswQBKjZYwoAj56WmFDWgJQtmQtbRZhSrWG1ANAyVvuHcA+dfReRKkxr5/6xv75NyZ/RqYytzY6QDSnSsp42I33uN3npAUJ7VHmAdsRY7Raq71l9eCvqK+4YH633RARKESlWV0kiiQcjxFS9ITtD3HHOXe4QQWeYfuk4kZdSuizzWX+Hc2OZkCX8+A/6YpkAUOtpvekQL0z9FQXKW/kh7UJFRSGQqu6amb1U67c/5UbVjsZgZJGxXTLl4goWpgpctBUQB2ztcJBNmTgwIkkSlSHFnHGcvy++9SXnd+e3qxEm/AiS5sxKQsjtEk1zY2oSXJf5CzxzNWFQSMN8OOQt3pLIrQ0Wzy7JuKFEEfxnhFHA2BDCZH4i3kTFt/BnQKU7RsWktBlh0w1UUZo5u2/f0P3gj/ud+ZVn2SGdR4rgtz3HPrWadBU7onj5vhzSMlZSeQqw0AiR/TchXHvoHroV89ecXZ9Wui7VaKMwzIYGY8dxqiWe+8wl6VslckWhhML74MbiQf5/JbMexWNc9KE04kFPDDxTt4JLzkmose+tzTStA0pyYzmP7xh+T8iZYQ+mcay/JIfwvbRUPqLQCj4ch36WE9yZHO6NJUtfULYrq3HvWV1ztc0rzpvfrKtus60iUP2Bjmdmip0qWEGT/6FZabI7FB2nCAG8teJyCO/vfqvw+eZinwzUCATp+zAMUR7Ry+WKjGfOFRNE5585f5//6PV7iL0mrkLMG1yXFRi9BqRkCwmIgO4sFHJoXkMzM1Evm1T7R+M5351+4qHzRbjahiqpo3b1qASTfdNEoQ9RPQKiAclmS9YYyRhe4oDLNZUKbsk/GtOGZUT8Gwelh2KSwehwkHkudkqDgWnf53UnKSBq9tQKD7aJqGZtU987d4L3xet1q7HnMnIXITVFDyl+HNgB86FzUkOGb+AcOhjZbeQfKAH1SPvN7v43NmiXw1xr4n+5vslnsnJmk94PlspTInwaYoJM2URbjbdW7sv7L/q4EbD6p8ItrocOp20obSZ/WnSKcbUQi+pz2Dsw3IIFUKkPJ16rJv6J16/fOH7hp153Sso02c5A9lIUsjG2odFpyJyHQ/Yuk6wpPEK/qOZipk7y+rRX9++5Adn7diPg+VT2aa/DJ6dBYfJkYx/2zYnb9HX0NsnHw/jxUP/5mQDNzzIKkiZYGQ3zYQ4ZI21G4QdPBSafLa80vRlnVF+pIzHX7l80Z9EmRF3r/OT7Hh0bzaiRxQXpE5TtSEnGHmltUN4ZcSb+8vxh7+u+V8PnbVDF9PjJdnabPbDvIz6g+5ZpQDIRLK4mbbMf7Ts0sZUMfOil3rn6GuEncFgwpk01JVC+efnsnqyLAzXCa940jzV9RjqqmmancUTrup/5/19khmammn04HfOWQTD6F6wmUKUcvk25D6X3ky0cJYZj/vG2e+eNav6Pu5czFYreFTwKi0k8u9ZwuswoLkFZqZHki9ogkEYpzAAhMRn1e/yuQtvoYuvVZJH4pOECeWptzZ/TrfobivKYvXinTqc4lAKeZINHPcP1FVo2ide3b3ovaudWdzMKASFdJYC/ExQFD5bUvsEq91xybH21oSiE5EyQoy1Pv6bZr911mxYdjGe6GwTC5gKvSQ0RRnCOoMJXkRXINA+JMQ4DqFq5m30J/QGEZxSwipogDf6T2IkfLRvMgKSxYQPjZ7FpvtADt9y8MktRQoNPdVmJQHW3uXBKH0jjprYYl31VfixK/Ze/KditR4WI2KxwblrBezVrf2WtQSAtdm9somndMhNCPvL4Ynf0v7698+Gg9WYtIlsLtV9e5q3o6k3BvOdmJMcCK2rIuSShjeMYzsLn9mvuz7OenQEiVdF4sHSu3h7HeJu/PTqIYIkYMz4ex2xaQx7xz0PCSyPMdlOLBQBz7a0Y7pNZbMutmY/S7dzNDqjEvWXa3hSJ0EWR/+jLr0IPSNcDuNQzZrqZ9+yevGfdruzepUQKJvpGpOAVXSYYBKJnGUMWA5v9LbgBvbKSlJvXuUkM4Z/94D2BT8w75e95T8QL1KWONTKxJNoNqNJY80TTilPp++87Mb9p1x7qmnrpg59BLsWiB0YShI7iQdCC+3kV0SxlJKmhBgER4xZ2rkgeTXJeJuatE6Eq8Gsu/nTDjTJ3iNZauAly7I6+bv6ofrs7eN8XndCbE4LIoXBoSbbravpL+KHSrty8oNcNAALsSm1kuYscmAY95fjUx7QPv/7mv6gSxZIWgj2CqP8krCUJqwVRI1JpTTlpJJDP/Sz3fDCd3U/ec0QxYZY8TDlRS4RLUH+qpYeh9QlmVaBiRSstbuReSocUMn2M6k1k/6PErzsNmdb6cCxvc80i/Muq1TT5I5YLqEapCiSJNtauR8ff3ekA/YjPI7UW3rMg6fjVyvpRXVytewvx4u+vX3u9877g1WIJZnSskRjDDOs02V2IOV6aJPWOOOntCu8atrZyfYX3nz7f357v5g3bROiR9mKSPHDvoxMMZfMgU42E1cVsxY0j9X6dURgNgQhP4AOiTGBfVUECYmS/89DlpTql/lHM2Nc8kPWZlhjFgmpTZMyyjNlwa3DXCzHYq0McWUStgvVwWp4+ne2v/C9WZtIlYyk7N20GRrKKoeFNqfUuJ5H2stM0yzqp79l+C9v7yMSLXYkSfkwCAj1vXKtmCKREWxKfVD9pgVfcrjCiDto8jpVj1MMom9Jq5BTN5QVdFuUKVgjUgyB4Sr6RDpZzF2y82zqdMKAuaCUafrz7GulNc3P34i1khcghHCwrP7rdy2e8T1Nt9fXPP+q+1ALDmCQlkjvMSWtgUu5MSZR17N2rKrHv2b/t6O53yRha8uJ3fa2gUYSajKz2k1kQhiZ6qQnvWXGtvlOtMGgHabcaQPLWE0rD5h7aWAQvcZbhHoSQChYBdOj+IlGVxIkTRcp0qy8kXGaacdJkbDZOqQHy/55D2qf8aB5tz/Iw67OlAtRF1lYuUYA/hTe0YBC/jJVRBy7un7sld1vv79fzKJtggwmGIkwGIXnXNUgZSRC+4I6Rq7+Jj+JeFBpLVohqBhhXkUGgSEeW1XjXS3eIlTp8r3wGfqTJoi2LVpWF99gmSJs/zNaA2WpdcOh3jL17vhKTQ59t+yqX/pXzVO/s1ntV3G7cyG3SUUacHdDn0AFr1SGqOfCqS485orV5R/pdxbRMPG2DCsLX6zNxPIRGdh4nep+eoJ/VaIN6jTHPVws1Sc+ER2RECDETY86weMEKwalAoZ1MwMHAxO+AhxJB1oY7VyWJU3TVMcuOfqhOjkfL7z/ourriAypgpWainC80FbhKaVSJRRhoSRC+35s5vXn+tl5l3SXf6TbnQtlUISG2Z3K1ehGEmUeQjkmG2S1aOdBdqhM1Z46Zyr9EtDIRqThafA4JoHEhlqgmlPhy1pi6lzymEH1pPXw5mm6qZMq4rY3ypDMIwL+69gpaxNHLEZXN/u3d9XYhybV2jGMr5ScZ0MckSw+VcRpX2l7Xtr2GUI7H/7uH7qzXr73po/1u/OwklJLuipiKsvYTYSDq4ogExgzcTwmjbQeOQ+znuGZHGEeO/kBqgB/G4srGuVtksIx9E75xpBw7pixi90t7lOaNYRuoIB0yIrCbCuoF57QOhvzc8SSdhJCFzMvy0hsSZURWeKBjFwmmzZTyIDSL/0wznbbmz7bn/PK/fd/utqd112M6JKeZqOGN84IvpT7pDl4TNAEm7fAcfgdUSA1XS3Do+JnSYA50U3l83iziK1mflDqxdgmKVVL4i1WuldlnR9SFZNTUsCCOskOWxFYtrppSHA1N+smdtkneq/jJjWS8LjMxMv4Lgc2YLA5DQRolysVzU40H/3M+AOv7N//6XpnXq9iYovcZfGt6EMxikBWFL1eJKvYlgQT3WIpctfoXvJgaknkVEkIhB7MlWlBNR0gcon17RlxS/vSbCYKeXW2b6WqSrZYLJU4v1e2vJaOcbWyVVeq0CK5oiQFi4wmhgLFaxks60gOp+BoHxmRP8AeAqsAJoSyjTf6oWp3w3s/Pp532cFNt1Qp4ITYXL5fqj5UVbVcjrNcwSO6W0IKZBado2KSoGAN7hoj5hww4HyZfYrX2J0j1bkEfQu8cwPLb88wRjzCwsOx/pIOXYu7JzkQDXQ1VROES4Oqdpqxr+qVlHix8IOaR5mMVeqpGwaEQXSl1APDYZ3U8zWJQzYi+R0TXsUrt9g8ugZYfVahG+rZifpt/2d4xGX7n96vdmahS65GdXskOz86PeJTy2X/zO+an39Ge2qva2ZNXdeSfGQwhHUN/iAEm2ZxKKCqwUBiNz5yIV7ijDEAgeiFc63mmmdwgIq1TVorBxLEf5qfia5DLajVD+M/Oa2+/uP9T169T282EZmjUjBlVM2xCcVaOCsxKqCypp/jzsRWwAXu8Aj4kaBHzODiCtIiNLohzE7WV39ovPDy5a2rsMiU4ehJ53Acl139/AfPn/Idzdj10d6NhY16MueIQuwVE/zPv3GxaRPIbGePXjrrd0q4JgmdlQl6BVESO3OQxUqaZsGSIhA71Y0fWz777ePtfZirzy476xzxkyuOuoHtt9p3uM9dAZUNqZWsotUIlGiUc3BmrEyeLmyPhBMr/dQnyrjk/cNjXnOwGqt5m6PwJtnzyPOmyeVq/PUHjz/xL5vVqT7G13NCaEzwyPNAng/2cKYfvT2Nz6YLFb7zUvP6B+eJMg+7LgH7O0igmi1mIWFbGlUNinND6Pp+cVr9xg+Nj7h0dcsyTog6YbSwlYOiExEg+oY9kBrA4/q0ayLSNa0V2ZxqQwVST6Hzkip90XAZXDdGynjxu1ePu6qr6pit3ot7nHBJrI0fU237IbzozPpx31yvbh2alPqQmQKQjCC7dz3SnighFzOlqZ/ie2AN4kcxqkCfpi2SOUzKFCpJ38WUxI8rouyHcXGyvurDw6OuODi1CjuzKu9CoM4TOslGD+E/aR1lHeUbJKOxS7BwSx6z5FDsrvpX7XMFwu7Vuo3cjkeJqzrbbX7jncsnX7Ns2+gsiZRhADxxYpIZQ6xEEX7/rPZHvimsbov1J3XlJGzOziaXdGtAcRocIae01AGbPmgiqUhHJbHsjLWCmjBwkjlTYS70msrKti97z+rHrlquxsgqasbzCwTh5Ngriwc6bchAeU7nBk/o21SfbvKMt1y6U2hEO6/TUo4flqCUrml2mue+dfmka1azWUzZGiZnX4yp+k/OznrpQ5tIGbfHGmJSltW/RXmZvFbMnuYl1N0MwsZav5UDb9bnyRVoloHH3a4I/5RHVyZWnEyKI+3Hqj3Z/t57xse87qCrQhsnpFhRmfBkB2czCqZXVuA6YlCwanUkujjtuUm14lhcNpposJrmqBAgaStp9IG2F11z8LwblrHycoINJoJVtabzNMY2hJeeO3vE/dKpCSl/BFpfmlR3qaB1BSiSeVcwHs1KJEfrrJPyhiwoXjHiBzdGCAZvy3prybsCbe6yihtCmJ1ofvOG/klvOGijyhxjdix5MZU2tPvWevaJFfu8aTncVmxRi+udw3Mn0gTrkNLK2c9RgnzYKio5M3qt69A2T7py/zfek/eJi4SUBvRzOoNnnNfh5Q+bn/u11eq2wSgDzhFKPzZ+lzBk1lDs+2bTAjfKaS0E692Sl8BgBFTW804KpVKE1iSJApRRthg9XXVod9vnXddddO3+vLWockkZ2pr9lifVRsOOXi1S5OPkJj3WvNbLBHNnZTD2YVnK2qbOIfi6q5sfv2L/JR9Y7SzS/q0i2S/9G09a6ap5U1187uwH/1mmDBA+T5VdTlKBBtSgd7vhZUULo1COtsm/Jt3nhUaVv1LAbyFy716Q9xDBWZog/PNiCWWw0+7Uz7x29azrlotZzqDWWKXqa3GmaWZMYYRm7KF9IOgl3iGGOpL5vK7YWFtyKCgq7ABMZZmUFssuzOq9rvrhy/Yu+0japZM2Fkzj1U1VLbvq5Cy88rzZmV9ZdZEyPOyXeK/bDi8ToAFbslPwK+fUsAlgnYZ2PiwoNTrb0KitOC9nSrG0VYc4IQUgYoGei96wfN4Nq8U8uUkRnstF34u3OUNUWiKtRrHlTOKut1pGxvDaptznbqnKl7nkjjjd0TU+C5/rmh+65Par/7LfXUQ3l8ybYFRRjk0dDrrxLvPqkvPnD75v1d0+xAAOp9Jg/0W5UxIfqGPGTD5AaSncNChxhLNHTD+FydYynXGRMZNr4pl1vUyKs6rb+slXHvz6jVG9ppIK4sc0Y8iUou3QEb8SmiORYKttgN1a0aQoF3XchPs8V7jKHdAsafbtEwRLlFF94lR1wWW3vePj4+6ijpSBXJxEank62jocrMa77YZLz59/z33SqQlpU37KWEabcET4JaGSfAI4iNHIV60toRXCRApSoIUOOyWjkqBoft1gDZChaHlvxXkP6ZGxqttmqMOPX7H/+x/IWx0JAMsMG3G7wo0WiEW0VemJ3RikhLIzhN326obckOTgicD0SVed3IiUcaK96TPjORfvvf/mMYfgHXbWO5u6OujGu+9WVzxi/u33HrPVGq+Uyy7seki6HBkCyhUS9BSMoNmXpuacBvHTyseIHmbqBRc+1IiiCB2dcqqzDY8AACAASURBVNuKVZBVCHU/DHVTdSH82yuWL80b2tzmS6d68geCcAaLNOCvikKnRUWMpkNmN3WpoNg83kBUVoKTLhwqciQzenSA9tVsN3zoU+G8S5YfurnKaTuGTMg/lE5NqO5xonrtBYt/ca9xtZcQqMyBukAU5VjqrE6nnASI/FLzfaNmVrHWvCCGROzLQ1Msg3RJNTpObOMm5BbrHdoZ45bXZt7c3oVHv2rvio8OiTJM5Fg0ni0P52CksqjCBuSXmxIZNzHtzzo2y3pRWQUeBbJTqq3r1VjNToYbb+rPvWTvb28LO4uw6hU8kzmm52mELzltfM35swd8SaSMWTydKd9jlXZolqkbYpzou6GkLbwjv3nYkLhJgANUCnETpREFjaxoZATdKN120jf3ZQr+Jk9/P/Ttor6ln1942cHVHx125yEKUSNeNWr0hBk4CUht8WnwLltVULrzHlAM+BAhuEn3uc6EfBCPv/QupnzOTmvf+Vfh/EsOPnlbtZhFp4UVztHNyXqexvhlX1C97oLF/f9pPDUhFjN2BMSQHDojyxHZUmveKp1cmgHBGgaATaZa9RvP+9QCUULFmDSVBsy7ZRlzlHED5aJYbXinufnUcP6lp67/uGS4EV5mXG+oQLczosbrlOkhWw6NuJrtDhQizSP+srFqgkqhctqhtBM9wbvjVR9cPuTlezfvjTuzmIMsi4Hod+rqLERtcp8vCFc+vL3/3YcunafhAvrsAqdsZH65rQrzjdGHWbXogoXinDDBdLsVHnODuUag9kQifj472PqpDcU/4obeoZ2Hv9ubn/2q4fqPDzvzMWbFlnkCbFhg7DpfWjvRDQpiG/rOMks1C9lRqqG8NdM51q4JpoCeuDrlVlSz02eXvW/5by4/WFZhVksFAZX/tm0iVSYdz/jC8NoLZmfcrYo4o/EY1S0TGfhCXLQKZNk5dWdf+5U1GUHOS/NDON/3mM8wcIazjh1xHCs7Zq3ntYrZKjv1xz7Tnfvq1Qc+GXFGlBkuyxPOTAqSYeSIpyGult+jKgQQ1INt7ql5dvV/fO9GjvHSo9f0NWNdD1WY7dYvvnH1qCu6VagjZTjnmDnsZk2sZvz1d2+uunB2xt1CtxzbmPanmZoSyoJkAigAJR7m5tPc1SKa7hGLCHr7i3WQzpoJLDqVMxQH+YAAkPKXI2Dg/xwb2m3+4nPNmRcvP/DJbmceXT72KiItVGbkrNc8fN1fyCVEWVaISLXy2X6IrFaIwNegjLVrn6fB6yNp1vpxbE+b/dq7hse+5mCs4jHBPYCddSl2vGmqvYPqm+9RXX3h7L6JMqQ2vmoAehOkhVWYt/0dxhmHnkiIztL2MfzH7XUzpsxKp5i50dAomHiSIol61TqSbhjbk80H/65/yCuWH/mHJssMit6BXJF/Yh3gl4vNRfX4VGk4kemqSgGecjuYK8uW3gwgBchIRYvqsa5m8/F51x5c9NblfBZ/S3FFKIBk9KYoVxviqQnfeq/mivPre57o4xk8TToSN0Znxd0Ypqo4vYamzttHhZHgiIxsOfuZ8i517vKKe8LUSgvBOFxeZg+7PZPi5UwZbu1OePdfj+ddevA3p8LuLHSoiileADIvXXQ4d9i7+hBxhNvX+VHYauXho2qSv7nUPXdgude4N0c+cz5fqMcQN6g97c1VpoxsvomiF5ejdC2etLKsHnjv5nUXtPc8EWI14+zLyZ4uIArqeynCZa44HMui0ifzG4bAFNsueb2pSCBUA8MYc7R+EKTDXHhlH+mk78f2RPOOvw5nXbz/N6eqnVlM2+GdXPokso04A614o6ot20jjthnrvl+jJJuA0hDL0Mq+u+PXervsh2HIFSTTwR/NU16/esG7VzsxeiQCT5MHjIHbMN5+UP3r+7aXnDe7a9ulk1bgGKe5Mf4xnpXhQyhOzEVS0lhzdidhdwIOD9CZJSNZwRQYWqREwOYjzliHbWmYPH7ZRTO+edNHhwtfvfr7g3rR5oQuE4gpTxipey5yY+Eg3Y6RJ9FtzoPRzr5oPQlP7WCIW4bdIpvLsNTxEkcGPqlyW3zrEy4/eNH7cql2mUyx8zJOS1+1EWfE2viXnFvfpe36LtfGN7PH1tYiIZa7J4unwRVfqaH057Cipeib6lpbAKtqBuNHXa8pgq+TPAJoeDAgNKJUm0rYhdnJcOWfjxdefrDXxQI9fTbjba9GKc4lp1wSHv2aWaYZzYCmk3tgDs4y1WdvZKQDYtkU5kh4YnGiHfvVoy9dvvJD/a6WUBXuYPZNJ9TvHYRzv2b+sh+sT1RdH090q7Xeldfyds4FWCeHKkjSmpw09p5eFE6njQusEBAdSWXn3ZPQ+tiiEmDBmBRjpRdxxhhlxqs/OD761furMfJDpAx5NZ7Cc5TTXkBwt5cLtiF+JRM/TPOlwWUqb2Bem2IqQNjxSo74quHUQf/Ia/pLPhTjihmHm2+IwsJtPAVyPO+M5mXntDt11/fRyjFA4NYs2/vlIhUZLo5VfBK+62SmKZvhifU7BbXWsiX1BIu0WYiHAJHcFzPpT2te/if9j74uxgmEMkhm6CpTDMEVf/MpW0YKvoykyATgiuSbBsbIMbYCY6k2w/68taDo2vU5Vl2321ZfcZfwgZvHfCy29Vu6IOTZxhPdqkd9XfP7Z7Xzqou5ogYzqFw7OBCQnk0SPxiZBB0yOf4k9UF1mWdyG6gfzJQ+ODTrw1n5gmtUrMwIwOv2ZPi9d3ePu6pr0lmOUhjA7fRO1yFmFsVHiu1f9is/SuECTwHW7pQ+bJuTVX9o2ub4a4JV49AP1Sdvq+YzPS3d+mXdzDVrH/uNsxefs2hiyc+YGQrQJTdj8zkh8CyKjdgFf1U+Ip8bMANGJ9vpjXJh3c1TrEISYXpzheWwgFguTtWerF94w+rxV61SerAmjusz0gNyPNi6yq75rAaII6zIBCuaVO+EEvDUwCLCVQ+CvFiCx0p1UrJfHt9Q7fPY9KzJ28BTn/RLOOFiBfRV9YRvan/nzKZarqpBEKhHGerqxo4CVM6b5qLwuRCcGao/U9cUTOifGUyWlGBxf93WaiKYGwsyMEcoWv8xJoGGX7lu+cQ3rGYxMiSUwbjIXpeJKpa8MrsaeUmCMjWoKK/DTICj6CQBdbDwJgXOa+LAm1IdMs3W0S5rEkdyZjBEgKaONWtTrPWp3zF74dnzseurYQhpZ5KCZdtfyvUMJiaHBuGQ/MTLpuKTbZP8jwu0ynsyCwnGo/0TKpeKtACbO8eUsKLkRVXdnJj9/Nv6p76ln8+EMtA7hg3UCcWPiE2LwFXCoTI4RlAlfrRiH5hJeUa2jYkX2dcaoA3Ma0be1jJlvayVhRRFmLXJf/q25jnfW/fLPm5gkJwsU8L4jhp1dkjmnyEfuJuy1KN5ycF+vT+X0BZOw7xqTYyJcJEJJQTIQAP7YjJPJ9dtVRg58cZhGEOdE8e7Z709FrMD5ZjB6LEzsn8nKEIRqRm01uESQjqzpVgC7xEpUIgDuWvD0nWcYBRUVKAhWxdDVe2vxqd/e/2sB7W5/mQ8OuRwOi1tS5sB0b6hOW0e4e5qGV8WE0rzfR7AQyUL/+WS1cRSTriroG2gWXLiWiYakYYULpcNUvKiXAZ5GJs6+rZ+6qr95984LGY+h4RgpdqqoMrC9IDFJdtsPLpUMmEMRZkH2B5CTaHEplGfM77gUj88Lfo4rJW+jycilM+nlx6sws9/d/u0B1bdwZgj8Ar2S6Sm5qziI2K1uGJNfWvX/Mx1q0+dGnYaXdCMp8TrJ8Xm0wPJQpTzC8CiZgJkMT6kMi/RmEh7HVQFSF0Mqxyetm5npxY8DkEFY8zcGaJ36xO3DG/6WDefxR017JOfvJjI1DyqPH1TWlcyRiDN9rvaDYfhZwhd1wuXWCrHicevm6bdXGWf9IbUgVxY/qCrfulB7VO/s+4OhpgolZPxdOSlTYm6VjwtMvL43N4qXPZny5tvy+L9/+nSm5isd/L74qcjbwuhmqe9nBAMWMu8EkXBIygJGq5KDho5/a4sk9nHEr24EyoITVlw8QgwpqIx4WFC3xs7b0VO7Y50EJ0f1a89ePbkbw2rvT4adPHVdbnfg7ssQViFY0xCWdMOy0Ub6ibMm0PYYkJq081geMq9tPhefnUQDXskD4X0AZI/OoUJXujWCDM+ZP+VGgioDTbphrrDfafYVNUSs7RpxaCGwkw8ZRrfTTrVl1lPrazpIVVZmFMpu1g8Y/a4B4Tl3tBqbW0vF4gm7Fc6jk9gvCYQpfkfQp0qc+C4xClEd0jXcqtYqtLb+bn8Uug2pY/Jfqegzxt9um+gkPKXcDM4iaiQnbyibo+mfbLZUcAhRa+U6ZmGeIaBXdlxznrOmiNdviFTNtfGjybqUL34rEgZq70+7gS2TkjpC+kXlybKo0oWfylHMxvlZKJ0vDMmynaYYgsSZTjI4NU7VPiusncBYkScKvIfNWbF0iDfhPwnwMlQ6kjZyGqhMDEjreiDt2Gwy98Gxcw9iTcpJdlMIawpqkGMq4yKhXpo4PkDp1yx02wDRWpTP1PxjNBU4SUPaX7kG2ISaKoeAHUmQTM1XZE3q03ohLNjSRYSmWY8jYqyjSvljAbrlUy1hfrppFG2+fX4JSc3nJoGmanCyJ5Z5MCW9mQeiO7YIWdgfoWlzPNjVHeCBiWPUA/UCrPnpOKWoQq6+bADyd0hVWq8rKFX1gOkdYgb1E6f16942M5ZXzmsbo8yg+1GZkv1TxRY3PINXNMyu9EukdO0MF0Yq1Vj4GQPNhrJ/oRGUiOTUub8xnOjDyFSeuEoOCLPLSQ2NBneiNeSwINGQv00GiyCx4qlcmYG3OQu5FLG4TJDUBRGsAk4DQ/z9v418eiakqMfq9Pn1cse2px1xpi2FLgqoyjarN5wlHGFWzD2EcYk/pEPueZi3FNrWkrz9VFxzhiJHBMFvLUNBCxkpEnRTsy7rHjo+0o3jhASJsFgdEbS0URlSnBR0WC6yhCH5ifAVSsrqZEEyZE0PGT5ougf+iTxJ902SaxIL10zYr8WcVSh78Zf+J7F2V/fLG/tm8k500jj49hL4YiyoArzFzeBzdqEKKgiH7EqmYuuIjiF2+UX+OPyiiNlX9ICCwyv2RyjUTFkMwwQUI2tvUEAX5Te1hHrA9KgqcHGTu02psHm07oqgiUfxW6zApAHOUHgZF3UsV4OaVWFe5yMxpycvD3RcUy1nnhk0vR+3EF6Jw0vhgzdFkYBjr7dqM/Vh4loZkloVOwCDng42OXtAn8IBGHyAw/G8jB0G4iQowZuMF7KOzM9hbYJMLuaIOaIwOYM2ZhQ5tgLkYnwwT4RaHYHYsh4XB+Pric54j9dzPBJ5zEy2CzqpTjfVSGO5Ss4ixx7xAOY43HdcpvSjMXMVPcbbEfrkB6A+vxqVK7TjWSCYR36wS6R9ITBWu2ht2k5AmLpB3grAU8BRWZ0IZELsgjkZlarGKAasDP0KlV/8Blbd9QTBkSkiZvEfRusJjhEJ3RTx52QpDMxt/k/qkD54mzZPEkm3WFu6NhIjqKYQhG7YiRO7/YxKuixzIJCTzw91Emv5oJhAtntxKwJu8GObPAtaJwoDdaggQoRo0IHwEIpAZy/lF2A2IMiP5AuQYAIk8CGX7W5UxO8W8LyB7D7yIkTPMr70XQ22Ewr9ntBeGaUr7ancRdOplUZbrUvrXdOW3FEXyCpvoFfKbLBrJiQt2PkNRY5rvNtCaZQOsS+2BJTpqhYjmMGDBAM5SECCkRA4oAfoDOZH8M90NEAYixivEg/dsxBnZfZZ5Z3BDGxuzn1pWiQWtWcBKE/JUeg+DJKIDynBg2DS9qXwL6s1AabHxSDLe3bkToqWRMkFtW6gbMJZU9FbDDN2QtNlynQZaLOsUVaWMrtUE+Bzv3I86J65PDlzzS4BmmsvVeW/+vc0bqIIlzMgDMj4vNBozQ2PX9UUVyaLZoXvdetn5tH6YXuowRMVR4nnuLIeHadIHou6zUKhds+WFsvW/UsAMk765x+JA3yR665rfIXw+XSbjKyAhFnn6/Oo/UF9hNpXmnMInJl1v8GKhhnAZtpn4SYspnCR1WDpE1U/BGmAyHDvYnRGvjTkzYVyqlYFY8kyU38LD0gpcwMVUZZoI45r2LUB8VooMEYnWp3vdSxPtjK2YA1veCQ+AKP0Aktp1P07DetVKzULJ/t0Hbe85EbWE903Iny1ixsMUQdkpzwldVARK3aGVsGm2KS60D72jZ55GMmni2QLZ4qXcytzbcZAsVPPN36gdUlU2igp8CkgHj4lkklS4L8r6IaB4Zwq7IO6QG1O4iK7dWWT2bOFhuFRiBNs2S2wQKY8q02SByGusz7qV3y/q0JCpm2lBWJzw1j3YVdruSPcm2ibhiUhfKW9xfp3flf9noZaPDfBLESafGYia01WyEZBb3VoC+Zpxk2Yesnz4dULcJ7ii2gBMv9GkhDXLjHBIdhJC8/N3QYj8JncT/l92tilUExSWVgicwF/GxGnJ7NWYe2HjIi2zNocoK+EUWO9dLWsQGeVJeL+dEP2g7FzSs6XppfhpAeIEseNDfjEjU4m4Awi5Nowg6YKJpeC+qjIq11ie+xLvltOCrG1gIda9bnwEjT36w0RHjKjeZH9rTKUywywbUM3KUNAeSxfHUtMrQ3C8lO5hTeh7FgQKbYYcEQiuU591nnYRJTZHHNi6w9zh0gxnCvViYhaSf11kxUIIrmglg6exQFhNfdx2Fs2jeLOfSV/B4T+AVfklh2asbxxeehZ4lUG8PDWAG2L4/l0Ne4tBE0R6JP/98hY3pzVeoU35QtMnwf9jVBJHHeQ9E4OmaVasaM/o9Hlo+rgbOfxK2becMlCJivlwB254mDD/HjVCjpvdPFDtDpHi9TMTBz3drCoIcDGMpYeqBvFwaVOeMu4p1F3x3nkAgpyzIClgTVVpJn7AwLWWgySggqyuMkHPN2TvAGOfHM1lQ7xcSApOva2JXgyBAhwWBIWau00kIc7QQ5BicY43L/AYgCa6sIAB07wipgca1tcOt4gwszkjzPPXMpckpzxl7s4ye3pkQutFQ0y4SggX9DkWDEJPUFT0L6UX5kvt/kJJAOTreG9YFOZ3eW5H2ACPT0P7rVgn5uJeRLrhLAhOiGtxHJcViPQOjCKRZHQMfkF9hYNJSyuXQ0C8TPBLFMIq8ocAPoAnbOERwGtTBMwHMq28GoPNCRB30o0HcyAxA8/wdryWk46UBkUQ1KEpbAoX9bwB2lmMnLBz8zFCR7RJQkU5OFut5kbMUG4GeRkLmfPmJRYQzn6VJ+LBzhyqDQvYrs5U6Wza7uiRnxYE04ydL/LDQPgCsUa0cbqzyo3K5MjJXyuZgzHWfnXzh6y4tqMVYvTGleCqihaWuTm7X/4h3xWsYMex2yVzGbwBx24JxSMykFCHzXAyV5jwrKKcg3xX1HvWpTViKmzknbY+T0IhE/uIFVglI2xTacgMp7nYECRrWnzIEyQTImDFWHqgwTyrZQEQ0eWIYTc6z2KBgQ86z+4nyyOkSGoGaEKSAy4XqiiB1b+5shDhVmFu/gTdFYRQ9QHB98vrZj2bUoeI37LDdjqlPykrOrUd9LGTJ64LhOrRFclibUHuiABHvAb9CXYAFyTbNgR+RWpsvcnkhVhmgzOtF5gruPg0oW6FP/CkhbE0XZSBG1hr5xat2mJEfmCRzChVGyavNsjLhS/grJLtNmU8tD1VftfB5rGnME3mV5gRtooz/yap0kw6YxACHd2pEPK2GoilUwd20ocYZIZReop4EpLSONFvv6TbpwQqmbB1q8Qs/KAxJOtEMbium36JNQHceXwJ5T1X/MIfuU3AADTV1hDh2LoCt38pFFxT2UKYjlGqpmuHmvum2V97WK3FQFbeAtC09TDhZEhX1KmcFGW7oEtGaWaww1oPC5cqEszC0rCAJKHDpWi8HxDG/Oxh4H+OdcYI86ixCs5kDBdoFdajmD+S8NFAtfKW5dgyjuvBPMwBoTMMlcHY6GBtm4B+myPI/pgf1QzU4u/vKz9cNfeeoze8O8ifXc5BkLNlF+Pct8HFtklKZr5j1FBHzRd48gAOYqdoqQUQ4sq2hAl4AAKcQTD9Gao2R30B913bSIzS2cWhZrRH6EjoNEJrNN7ssh3tJNOMF0oVyG5iFAR9x4MLLhTmfQkh+NJzvtVH/x6eqsS7sPfnqY13H7AkWnKIaJGVQBbvTm5JR+4+lVZAI8jGUg3pY/KA403VJIcxhUglInasI0HQJRaEehqFTh1nQxaALtm4robNlrPo8lnZmHlbIpqyJORB699a47EZVVI1T0OJSL3gDwlbeiGCcy8+SKa1E6dGPTnpz92aeb7/uDUx++uduNp87mtD8wBnLH9XxKZC2o98vME+M/czcUEqNAljadaRwm5CtdfSSO2eqS2cILDzTMBCkGlJqjZiFbIvukn8Q6nNyjOeca/zZ7VY5voiQagUFAxRNreANOMJiEBEUZtmVsYA8o8KO0maw848NdN852qj/52+Ehrzj4q1ukJLQYazALgQ0lfxu6mhaYNLSgCqRM5nmFB4z1IUSCmjIWEwhETIxYHFpS5e9irnBQUjuc1SUhSQLrFBxASEGIrPD9IpYg7jPgbp9iIpluU6k+bvBcWWZRNQLALMwCMlP2B6LFalilY/Gq2Wnhho91D7t09cm9sGhDR5v5MN2R5dSKIEOMdHsZTrGO4TbjJXGO8VvsP8RagXwDRRzfKy/+y3dKPVSqd5iGfMhNVVnuuf7M/CeEQPE8B/gptyG/z8WYLSd6LdmxtuQAS0YJ4dL3MFTO99EvVSOq1z90Q2hPa6+/qT770v6T+/XOLJ3fowOzE0rz/JhIdEuuxKb7HNjuYNHizBOAQ9GO6uQS95G0PxZ0wHPgEdbEElB8gFerLOE8U26NDQ4bVnGbKkkIkgIq8dxwdNTynjgJdlM5pE5l2hCB8CmzF2A5/0dyyUPoh2G2W73hQ6uzL9777H61I2XkjUux21bi9Zgtm3ETWpb9pssp3i6sLm2YEEPP9iPaakO30/eVdAja3Zs6uhjO+hKp4dz8nHQNPEkMb5VISKIYHXiS4rczpdoeBZDY9NqQtWK1nnwqS+F0QzqpCWoZZZqPOpaEPn3+ug8PD7/04NblOG8SZRBpyQQiEQHJTwW/6lqRmJL8TSrXRf4BrKGtvoI4s7gpPjiqz5opUvtTfoO3S/f0KB3rKiwUHQCH7NEeHjFZOcGSjnp1Hx7nGDDQ4fCCh7rHrlb4nGgSiz7AATxO53TKJESZcbJ99QfHCy9f7Y/1rIlnfkEPmGk2PaCTVYZH9QW6l5w9CrAZKrETCFwvZRSluB5NakMzWuhO+52PuOUgvelQNZuLfcxTkHPYcElmkNXNH7TXMteuGAXM+GID9YYkR57dIoyUR2K8lSZCCvKJQarRqzCM4+xE85I/Xj3y0tuX6WjZfOiCIQHwkBb7KmS8fvbAiilDOzTRr6T7FfE56evGZALG/AcQ9wJxSv+6iSptGVjU/Oacl2XVunX/GhSF9YKEidkDPCZ9nwgblbAKV0noTYJTx57sg/IalJaJl/q9aDbO6KLph7E9bf577x0fe+VB3LuUqn2AFRMToUQOnaUBEGOr49fETBEWUsyLmBSNT7ADAPfZwbX58VFEhuMEdfpiUeHioWCNVVxJAyHgyFkKR9G3Uj7SNXCDjlvlq1krmklk9GwgVTzaG1crxn95CIdgXzYm1IEZ3eMRgda/cUP341fuxzLytSspqwsBTgaxEU3g/axayO1DcXi1pkpYhubL7VgKklSI8Ib6YI+aweBSfB1WniTE0gHHlPgEJ3f6h8aS21MBY1sYpgrBCUcaY3blUaIxyaqw+dgKmU66UK7oDEmS6KMYxrHdbX/5+u5Jr99L1V1T2VoSB6yLTfYIsbMuV7FMt5vut1croIWM9aTghbc61IE/LLcwmOaWHD/jR7dU2Xs7EQkSEcWfUBMU9HF5LVlUgfiN3Us6JvTDOgjakJQh5SMWmbLHvzVBBKULKx9K1OK9HcahPdH+8juGn7m2i+cE4oCBIr+fLEceruT/FtsIULSP7Q4ePTAQfAdebut/JKRtJQdhgFRuM5XsvmRMgywRuCklBmQa0aW1WxxHMnHUiDGJJO9Jfh2AESVM2piEjlfRzDN+Sb1R7UIUCjN9g5jDCLPYB1ZIErEXxiFOaLszPvstBz/z5uViFn8rjp7QAdi/5NigRYHZQTukS5ZiCmAvjG1aZzJ0CTbEdvZvYLNQA2T0ClfUMHfVCU1oBK8kpZ+U+5yaJkKHSWKFK2n6FRtl8svTgvP1nObAxMFLu+Z1J/I5YilIFb4qKE2tKgJNsrrZaZ/x1vCM61aLWUwDcaXrSwFhBoKIKNXQmlAt8yqamsEB5sTOctK7WUZlbjfZY2aFJSIVLo0KwmWiuJX1SUjlEWS2VwHi4DlivZgFYTXpPdweJHEU6DpvC55FF23m4BxCxUQkkTBxbyQqm/WFAU+wlOCyOtYsH4dqaHaap71p9ezru51ZHQ9doVCAaFWSBwrruZYBUmywo4mcA5ZW4oRXvgu5g3ozJB6nenAQhiI0ZNpUlnBI1QGZk9WySNBIgPAhm2lAkWUyill8+g7RAGjLBsWCEkJKXio9ErnriiHptSbguHNRWfmHHH5utmKEpGnaNvzU6/ef885uMR97el6cyu6AeKB2mQOIBfCRGHAmpzQRqsyjKGiFtEveFY3vy6fIVcngo6KoBIl3c43jVxgt1BEYOSXLQgaM5X81yKoAGHElyzahcGdecqUm7RxmhikDSL2Ah8e/HVLAucyMrWc64SuEetH+5DXj82/sdmbu0AkZtohWtfGUMXUEVDVAyznIsRkya8Tl0YHCCfgQP+6sPhMUCLCZywHLqd+wgqvYMi0MAAbBAEqMq2FZEIQiKUKOVrWRtGbC5OxLwuOoEnWX3wAABxRJREFUFQODXOS26WclJyg6G8ZaBTruVGUfwvGGtWM1+7iMoW2e8Nr9//nH8WzRno7IMXRQctfEXWKea1LokABwEEjL7KBAlMMFJ5zJD542pyzAvoVa4oWHgEHgkOY9IFb+ayLM7V0GMbO73Qodi3TTVgQrHAa3sXFKc2bNRpHInXpmQeiAIJxxsMFd9uQ+V1EnrFPXoR/HH71i70XvWe3M0zFcKi3M8W9C1QcbdFhm15k+wIzLUS5SWEhyw/K9cmqOghOtPWSKDClsmmuogEllldbiovePyvXuiCOoJzaOpKcaXmD6gGCzoBCVzCaIzi4Cc4Gn3yQRSWIomjiVx2hCjtQPqAybOoRiNqRW2JTAUS/x7fUwDHUTunb2mNes/vcHup15Ss6wbtj6GnKiKLvOpgZz7daMIlX+shaVoyrM9rV8H+kfpoSj7UZPphzMYcqJhpUVvlV8DFGhMBV8ijvwNGSFoSpRV0Rlco/F7iHsWHWSgcMOQIJAavVY/WJLQLTFsg1hm1IrUU3kacuJnnEbUtU04fY+POqyg4v/fNxNJ1XnSVRQIle2bwl/qrQwk5/UtdW0xh4q56/URqHcWFEztETnNVlQ20//zSSgCgLYcPSvsN+h7lR6SVcLRx7GjnRFgYmYSfkb5TSlGyLSRMUUfbB8HXoXQTS8xjle9U7n1TvuNEFEmfJf+fy2sZ2Fz+2HCy7be+NN4+4idIMezW342nIDyaMl7MDwz2IsJISVXzUWD/FpyDELhrS3zbIHIDCQbCj1Jp0wFgNU5Y11uCKEa8NhjswOqaQzKXVICtNqB/VwP7g50ziEAgWEmwQ5zGNWXFYBhjopzOMQqPXcMpPXAx1rFamNbddNNh3ibvh+DM28/vtuft5l3RtvGnbmVYcYvNOfELkUeaIyq4Ah6unjijYFYgVCpf/P37uZUpinjiXD9sDGgIQMXSHfKqBHjy28FWz8Sb0wWOrxR+7L4SVhjJisbchEhOoUEZNLjpIjFcSTeGCrYSpLjvVIDRh78Yoh+Hb41K3j2a84eMtN/e4i2iYyHgQaZNyFgWjKEL8SLlEiR8wib1niDMj8JXvQbQc/oiRKn7pc8G4LetDIHDQGToBiF19F45fAgJPr/jgkB7SwvxYMY8XkvDNeg20C50icAteSJOXIgL6L7jU6109orVDzx7/LfojZnn3VtDvt356qz7x4+c6/XiaZUepctdZUKxNz6loSgwIc4k/E+7FNAykRmC5JAiS2RfILvifkCK2lxqWXZKA9wJ1A1Xim2losCvK5q07Jr1MDSXd0WqkZvV/BlWyJ1lHw5n/KQvSUypeLMGhvzVYnEtuYn8MSIRc71cdvac6+dHzvp6rdeYgIlL3KvowFo0OmA8HUmaRxEh/9CXLKgFxhI6kbIzhTVEwPytkKc1zujX1N3Sxw9Ii2xfngHe4aflM1BVGXTQzAVtYjrkKtUnw21HUM2GmnPwpNH9JnCgs7WwS6zC3gOnD0TqQJ9lWoFuOHP7n8/j+47b2f6HYX1SqnBx+y/r5DwtKqOWl3ssp6fo+BRLMr4GtS1nQa32QAFI1aAOxTcq1S7gV12whihDmjf00PemXbgVxS/gbfLL9VNziBnWQMHNN3z5BuTfjbxQVhs/NRQqz5NgRIU/P1XU9vP/Hp+gdeOfz5Z4bFfFxFYsGVHblOu9CKkI2gwl2XlEIt4hs4DPYV9hmxUhHjZS50YpWi9GhBepDLCpavCi6vVSukK18TNFCxZ3mGfuysGaE7QcwUyM2UkT3p6u3KT5KbiGbYxi0Qjl+Oc3cVj611rWOtxPaHG/5qeeYrVjfdErKnS4Rcnkc1V02NaE8JiuevSKpjlizChPRdaHs1/J2ysAU2X6beqzATMevDjgeXB+34bHFkY8CBfFgcl3AECfedyzdl1aHSS5ovEsEoGVTJWgMm2TmjkkHTCtz2J2wS1Rm256XpUhxu4iz7ruuyy7ZPieORMCyqlrwIzKUWACwcP2rw601OB8tgCRkUgW/FoL41WqrCbvC5WGxAgJN9LNVD02rC+sroVqAXlwuISHjAegtL2ww68AVnM6nFlBmFp4IAP+dWAomZcLJrgkBDDJlXmzgdMpt/TfRwyBjVT5GjowbQwbmygtxjUYlGWKZZxdkIWhe1IBhvQgkkjbw2g5B1TivXAwvE6GXGhcm8UbvPgJ8oHuM12cQeGn2dw7rUB67+A2WYGR5fywcVD6iO6cGdqiW8YlIWbE3AsZ6HlCnuH1P4eHv9/3JtV3l7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7HXltiWN7VUdd/xeCGikqaNQxbgAAAABJRU5ErkJggg==">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1 & 2. Aurora dark base adapted to requested black ground, white text & orange accents */
+      --background: #080808;
+      --surface-container-low: #0c0c10;
+      --surface-container: #121218;
+      --surface-container-high: #1b1b24;
+
+      /* Text */
+      --on-surface: #ffffff;
+      --on-surface-variant: #b4b4c4;
+
+      /* Borders */
+      --outline: #48485a;
+      --outline-variant: #262632;
+
+      /* Accents — shades of orange */
+      --primary: #ff6b1a;
+      --on-primary: #060608;
+      --primary-container: #381908;
+      --on-primary-container: #ffd5b8;
+      --secondary: #ff9a3c;
+      --tertiary: #ffc078;
+      --error: #ff5c5c;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #ff6b1a;
+      --data-2: #ff9a3c;
+      --data-3: #ffc078;
+      --data-4: #e04f16;
+      --data-context: #56566b;
+
+      /* Fonts */
+      --font-headline: system-ui, sans-serif;
+      --font-body: system-ui, sans-serif;
+      --font-label: ui-monospace, monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #16161e 0%, #0d0d12 100%);
+      --hero-wash: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 52%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.07em;
+      --orange-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --amber-tint: color-mix(in srgb, var(--secondary) 13%, transparent);
+      --orange-border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #74d99f;
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --warning: #ffb347;
+      --focus: #ff8533;
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2.4rem, 1.4rem + 3.8vw, 4.4rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.6rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    h1 { font-size: var(--display-size); line-height: 1.06; }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); font-weight: 700; }
+    p { margin: 0 0 var(--space-md) 0; max-width: 65ch; color: var(--on-surface); }
+    p.muted, .muted { color: var(--on-surface-variant); }
+    strong { font-weight: 600; color: var(--on-surface); }
+    em.accent { font-style: normal; color: var(--primary); }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+      display: inline-block;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-selected {
+      background: var(--orange-tint);
+      color: var(--tertiary);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Tonal panels & recessed wells */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--orange-tint);
+      color: var(--tertiary);
+      border: var(--orange-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+    }
+    .status-chip.is-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+
+    /* Section pacing */
+    .section {
+      padding: var(--space-3xl) 0;
+      border-top: var(--hairline);
+    }
+    .section-head {
+      margin-bottom: var(--space-xl);
+    }
+    .section-head p {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 62ch;
+    }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-3xl) 0 var(--space-2xl);
+      background-image: var(--hero-wash);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-bottom: var(--space-lg);
+    }
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      border-color: var(--primary);
+      color: var(--tertiary);
+    }
+
+    /* Hero summary anchor grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.75rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--primary);
+      line-height: 1.05;
+    }
+    .metric-note {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Section 1: Two-column asymmetric layout for problem & interactive toggle */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .quote-callout {
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-lg) 0;
+    }
+    .quote-callout p {
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .quote-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .problem-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-lg) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .problem-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .problem-list li::before {
+      content: "//";
+      font-family: var(--font-label);
+      color: var(--primary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Diagram Frame */
+    .diagram-stage {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+    }
+    .svg-well svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Theme Styling (token-driven) */
+    .c4-box-system { fill: var(--primary-container); stroke: var(--primary); stroke-width: 2; }
+    .c4-box-ext { fill: var(--surface-container-high); stroke: var(--outline); stroke-width: 1.5; }
+    .c4-box-container { fill: var(--surface-container); stroke: var(--secondary); stroke-width: 1.75; }
+    .c4-box-component { fill: var(--surface-container-low); stroke: var(--tertiary); stroke-width: 1.5; }
+    .c4-box-person { fill: var(--surface-container-high); stroke: var(--primary); stroke-width: 1.75; }
+    .c4-box-adhoc { fill: var(--surface-container); stroke: var(--outline); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .c4-boundary { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .c4-boundary-soft { fill: none; stroke: var(--outline); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .c4-line { fill: none; stroke: var(--outline); stroke-width: 1.6; }
+    .c4-line-active { fill: none; stroke: var(--primary); stroke-width: 2; }
+    .c4-line-sec { fill: none; stroke: var(--secondary); stroke-width: 1.6; stroke-dasharray: 4 3; }
+    .c4-txt-title { fill: var(--on-surface); font-family: var(--font-headline); font-size: 13px; font-weight: 600; }
+    .c4-txt-tech { fill: var(--tertiary); font-family: var(--font-label); font-size: 10px; }
+    .c4-txt-desc { fill: var(--on-surface-variant); font-family: var(--font-body); font-size: 10.5px; }
+    .c4-txt-rel { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 9.5px; }
+    .c4-txt-warn { fill: var(--primary); font-family: var(--font-label); font-size: 10px; font-weight: 600; }
+
+    /* Section 2: Origin & Metaphor cards */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .pillar-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .pillar-card h3 {
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 3: PIN CORE — Scrollytelling (no overflow hidden on ancestors!) */
+    .scrolly-section {
+      padding: var(--space-3xl) 0;
+      border-top: var(--hairline);
+    }
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-xl);
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: var(--space-lg);
+      min-height: 540px;
+      margin: 0;
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: var(--space-md);
+    }
+    .scrolly-svg-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+    }
+    .scrolly-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .scrolly-layer {
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+      transform-origin: center center;
+    }
+    .scrolly-layer.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scrolly-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .steps {
+      padding: 10vh 0 18vh;
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .step {
+      min-height: 58vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.42;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      border-color: var(--primary);
+      background: var(--surface-container);
+    }
+    .step-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .step-card p {
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .step-audience {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Section 4: Interactive Case Study & Diagram-as-Code Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .node-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .node-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+    }
+    .node-btn.is-selected {
+      background: var(--orange-tint);
+      border-color: var(--primary);
+    }
+    .node-btn .node-type {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .node-btn .node-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .node-btn .node-tech {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .code-pre {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre;
+    }
+
+    /* Section 5: Comparison Table & Decision Advisor */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+    td strong { color: var(--on-surface); }
+    tr:last-child td { border-bottom: none; }
+    tr.is-highlighted td {
+      background: var(--orange-tint);
+      color: var(--on-surface);
+    }
+
+    .advisor-box {
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .scenario-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .scenario-btn:hover {
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .scenario-btn.is-selected {
+      border-color: var(--primary);
+      background: var(--orange-tint);
+      color: var(--on-surface);
+    }
+
+    /* Section 6: Contemporary Challenges & Anti-pattern Audit */
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .challenge-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .challenge-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .audit-layout {
+      margin-top: var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .audit-items {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .audit-item {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .audit-item:hover {
+      border-color: var(--secondary);
+      background: var(--surface-container);
+    }
+    .audit-item.is-checked {
+      border-color: var(--primary);
+      background: var(--orange-tint);
+    }
+    .audit-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: var(--space-xs);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .audit-item-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .audit-item-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .score-bar-track {
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      padding: var(--space-2xl) 0 var(--space-3xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      font-size: 0.88rem;
+    }
+
+    /* Container Query adaptation for cards */
+    .card-container { container-type: inline-size; }
+    @container (max-width: 380px) {
+      .scrolly-meta { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .hero-top,
+      .split-asymmetric,
+      .lab-grid,
+      .advisor-box,
+      .audit-layout {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 820px) {
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: sticky;
+        top: var(--space-sm);
+        min-height: 360px;
+      }
+      .scrolly-svg-box {
+        min-height: 240px;
+      }
+      .steps {
+        padding: 4vh 0 8vh;
+        gap: var(--space-lg);
+      }
+      .step {
+        min-height: 44vh;
+      }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .section, .scrolly-section { padding: var(--space-2xl) 0; }
+      .diagram-toolbar { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Reduced motion — keep sticky pin intact, remove transitions */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .site-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg) 0 var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .site-brand img { display: block; width: 170px; height: auto; max-width: 100%; }
+    .site-brand a:last-child, .byline a, .author-links a, .sources-list a {
+      color: var(--tertiary);
+      text-underline-offset: 0.22em;
+    }
+    .byline { color: var(--on-surface-variant); margin-bottom: 0; }
+    .author-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+    .author-footer h2 { font-size: var(--subhead-size); margin: 0; }
+    .author-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; }
+    .scrolly-svg-box { overflow-x: auto; }
+    .scrolly-svg-box svg { min-width: 540px; }
+    @media (max-width: 820px) {
+      .scrolly-graphic { position: static; min-height: 0; }
+      .scrolly-svg-box { min-height: 0; }
+      .steps { padding: 0; }
+      .step { display: none; min-height: 0; }
+      .step.is-active { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-brand" aria-label="Franklem">
+      <a href="https://franklem.com/"><img src="data:image/webp;base64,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" width="480" height="107" alt="Franklem"></a>
+      <a href="https://franklem.com/">Portfólio</a>
+    </nav>
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="kicker">Engenharia de Software · Visualização Arquitetural</span>
+          <h1>Arquitetura de Software e o <em class="accent">Modelo C4</em></h1>
+          <p class="hero-lede">
+            Explore os quatro níveis do modelo criado por Simon Brown. Navegue pelos diagramas de um sistema bancário, compare exemplos de diagramas como código e revise a documentação da sua própria arquitetura.
+          </p>
+          <p class="byline">Por <a href="#autor" rel="author">Franklin Leandro Martins</a></p>
+        </div>
+        <div class="panel">
+          <span class="data-label">Navegação do Dossiê</span>
+          <nav class="hero-nav" aria-label="Seções principais" style="margin-top: var(--space-sm);">
+            <a class="nav-jump" href="#problema">01. O Problema</a>
+            <a class="nav-jump" href="#origem">02. Origem &amp; Propósito</a>
+            <a class="nav-jump" href="#zoom-c4">03. Os 4 Níveis C4</a>
+            <a class="nav-jump" href="#laboratorio">04. Diagram-as-Code</a>
+            <a class="nav-jump" href="#comparativo">05. C4 vs. UML &amp; ArchiMate</a>
+            <a class="nav-jump" href="#desafios">06. Desafios Atuais</a>
+          </nav>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- SEÇÃO 1: ARQUITETURA DE SOFTWARE E O PROBLEMA DA COMUNICAÇÃO -->
+    <section class="section" id="problema">
+      <div class="section-head">
+        <span class="kicker">01 · Fundamentos de Arquitetura de Software</span>
+        <h2>O que torna um diagrama de arquitetura legível</h2>
+        <p>
+          A arquitetura de software define as estruturas fundamentais de um sistema — seus elementos, comportamentos externamente visíveis, relações e restrições — para orientar decisões sobre atributos de qualidade como desempenho, escalabilidade, manutenibilidade e segurança.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div>
+          <p>
+            Conforme apontam Bass, Clements e Kazman em suas obras de referência e o currículo da iSAQB para documentação arquitetural, a arquitetura atua como a cola conceitual que orienta implementação, análise de riscos e manutenção ao longo de todo o ciclo de vida do produto. Contudo, na prática cotidiana da engenharia, pedir a um desenvolvedor que desenhe o sistema costuma gerar uma confusão de caixas e linhas sem semântica comum.
+          </p>
+
+          <div class="quote-callout">
+            <p>
+              “Um novo engenheiro entra no time de pagamentos e pergunta onde o reembolso realmente acontece. Alguém abre a foto de um quadro branco de dois anos atrás: seis caixas, setas sem rótulo e uma caixa chamada ‘Backend’. Vinte minutos depois, três pessoas concordam com uma resposta que duas delas lembrarão de forma diferente na semana seguinte.”
+            </p>
+            <span class="quote-meta">Cenário clássico da lacuna de comunicação arquitetural</span>
+          </div>
+
+          <ul class="problem-list">
+            <li>Notação inconsistente: cores, formas e estilos de linha sem legenda explicativa.</li>
+            <li>Propósito ambíguo e rótulos vagos como “Lógica de Negócio” ou “Backend”.</li>
+            <li>Relações ausentes ou setas sem verbo de ação e sem protocolo de comunicação.</li>
+            <li>Escolhas tecnológicas ocultas e mistura de níveis de abstração em uma só tela.</li>
+          </ul>
+        </div>
+
+        <div class="diagram-stage">
+          <div class="diagram-toolbar">
+            <div>
+              <span class="data-label">Comparação Interativa · Estudo de Caso Pagamentos</span>
+              <strong id="adhoc-title">Modo Ad-Hoc: Quadro Branco Sem Semântica</strong>
+            </div>
+            <div class="btn-row" role="group" aria-label="Alternar tipo de diagrama">
+              <button type="button" class="btn is-selected" aria-pressed="true" id="btn-adhoc" onclick="setProblemMode('adhoc')">Diagrama Ad-Hoc</button>
+              <button type="button" class="btn" aria-pressed="false" id="btn-structured" onclick="setProblemMode('structured')">Visão C4 Estruturada</button>
+            </div>
+          </div>
+
+          <div class="svg-well">
+            <svg id="problem-svg" viewBox="0 0 640 340" role="img" aria-label="Comparação entre diagrama ad-hoc e diagrama C4 estruturado">
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                </marker>
+                <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+              </defs>
+
+              <!-- Camada Ad-Hoc -->
+              <g id="layer-adhoc">
+                <rect class="c4-box-adhoc" x="30" y="42" width="120" height="58" rx="6"></rect>
+                <text class="c4-txt-title" x="90" y="75" text-anchor="middle">Usuário / Web</text>
+
+                <rect class="c4-box-adhoc" x="235" y="34" width="150" height="72" rx="6"></rect>
+                <text class="c4-txt-title" x="310" y="67" text-anchor="middle">Backend</text>
+                <text class="c4-txt-desc" x="310" y="84" text-anchor="middle">(Lógica de Negócio)</text>
+
+                <rect class="c4-box-adhoc" x="475" y="42" width="125" height="58" rx="6"></rect>
+                <text class="c4-txt-title" x="537" y="75" text-anchor="middle">DB / Cache</text>
+
+                <rect class="c4-box-adhoc" x="150" y="185" width="130" height="56" rx="6"></rect>
+                <text class="c4-txt-title" x="215" y="217" text-anchor="middle">Gateway Ext.</text>
+
+                <rect class="c4-box-adhoc" x="360" y="185" width="145" height="56" rx="6"></rect>
+                <text class="c4-txt-title" x="432" y="217" text-anchor="middle">Serviço Estoque</text>
+
+                <line class="c4-line" x1="150" y1="70" x2="235" y2="70"></line>
+                <line class="c4-line" x1="385" y1="70" x2="475" y2="70"></line>
+                <line class="c4-line" x1="280" y1="106" x2="215" y2="185"></line>
+                <line class="c4-line" x1="340" y1="106" x2="432" y2="185"></line>
+
+                <!-- Anotações de falha -->
+                <text class="c4-txt-warn" x="192" y="55" text-anchor="middle">! Sem protocolo</text>
+                <text class="c4-txt-warn" x="310" y="125" text-anchor="middle">! Caixa genérica (mistura camadas)</text>
+                <text class="c4-txt-warn" x="430" y="55" text-anchor="middle">! Sem tecnologia</text>
+                <text class="c4-txt-warn" x="320" y="278" text-anchor="middle">! Setas sem direção nem verbo — onde ocorre o reembolso?</text>
+              </g>
+
+              <!-- Camada Estruturada C4 -->
+              <g id="layer-c4-clean" style="display: none;">
+                <rect class="c4-boundary" x="180" y="20" width="275" height="225" rx="8"></rect>
+                <text class="c4-txt-warn" x="194" y="38">ShopSwift Checkout [Sistema de Software]</text>
+
+                <rect class="c4-box-person" x="22" y="78" width="122" height="78" rx="8"></rect>
+                <text class="c4-txt-title" x="83" y="106" text-anchor="middle">Cliente / CSR</text>
+                <text class="c4-txt-tech" x="83" y="122" text-anchor="middle">[Pessoa]</text>
+                <text class="c4-txt-desc" x="83" y="138" text-anchor="middle">Solicita reembolso</text>
+
+                <rect class="c4-box-container" x="200" y="56" width="235" height="66" rx="6"></rect>
+                <text class="c4-txt-title" x="317" y="80" text-anchor="middle">Order API</text>
+                <text class="c4-txt-tech" x="317" y="96" text-anchor="middle">[Contêiner: Java / Spring Boot]</text>
+                <text class="c4-txt-desc" x="317" y="112" text-anchor="middle">Regras de pedido e estorno</text>
+
+                <rect class="c4-box-container" x="200" y="156" width="235" height="66" rx="6"></rect>
+                <text class="c4-txt-title" x="317" y="180" text-anchor="middle">Order Database</text>
+                <text class="c4-txt-tech" x="317" y="196" text-anchor="middle">[Contêiner: PostgreSQL]</text>
+                <text class="c4-txt-desc" x="317" y="212" text-anchor="middle">Persiste pedidos e transações</text>
+
+                <rect class="c4-box-ext" x="488" y="64" width="132" height="72" rx="6"></rect>
+                <text class="c4-txt-title" x="554" y="90" text-anchor="middle">Stripe Gateway</text>
+                <text class="c4-txt-tech" x="554" y="106" text-anchor="middle">[Sistema Externo]</text>
+                <text class="c4-txt-desc" x="554" y="122" text-anchor="middle">Estorno no cartão</text>
+
+                <rect class="c4-box-ext" x="488" y="160" width="132" height="72" rx="6"></rect>
+                <text class="c4-txt-title" x="554" y="186" text-anchor="middle">Sistema Legado</text>
+                <text class="c4-txt-tech" x="554" y="202" text-anchor="middle">[Sistema Externo]</text>
+                <text class="c4-txt-desc" x="554" y="218" text-anchor="middle">Liberação de estoque</text>
+
+                <line class="c4-line-active" x1="144" y1="110" x2="196" y2="92" marker-end="url(#arrow-orange)"></line>
+                <text class="c4-txt-rel" x="170" y="86" text-anchor="middle">HTTPS</text>
+
+                <line class="c4-line-active" x1="317" y1="122" x2="317" y2="152" marker-end="url(#arrow-orange)"></line>
+                <text class="c4-txt-rel" x="352" y="142">JDBC (Sync)</text>
+
+                <line class="c4-line-active" x1="435" y1="86" x2="484" y2="96" marker-end="url(#arrow-orange)"></line>
+                <text class="c4-txt-rel" x="460" y="76" text-anchor="middle">REST</text>
+
+                <line class="c4-line-sec" x1="435" y1="112" x2="484" y2="184" marker-end="url(#arrow-muted)"></line>
+                <text class="c4-txt-rel" x="462" y="164" text-anchor="middle">SOAP/XML</text>
+
+                <text class="c4-txt-desc" x="320" y="286" text-anchor="middle">Legenda explícita: fronteira de sistema, tecnologia declarada e verbos direcionais em cada conexão.</text>
+              </g>
+            </svg>
+          </div>
+          <p class="muted" id="adhoc-caption" style="margin: 0; font-size: 0.94rem;">
+            Sem fronteira de sistema nem rótulos de protocolo, o diagrama obriga o autor a estar na sala para explicá-lo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: ORIGEM, O QUE PROPÕE, REPRESENTA E RESOLVE -->
+    <section class="section" id="origem">
+      <div class="section-head">
+        <span class="kicker">02 · A Origem do Modelo C4 (Simon Brown)</span>
+        <h2>Do sistema ao código em quatro níveis</h2>
+        <p>
+          Simon Brown desenvolveu o modelo a partir de exercícios de ensino entre 2006 e 2009. O nome C4 começou a ser usado no início de 2011. A proposta é dar às equipes um vocabulário comum para comunicar a arquitetura de software.
+        </p>
+      </div>
+
+      <p>
+        Na construção civil, ninguém entrega uma única planta misturando fiação elétrica, fundação e fachada: arquitetos usam planta de implantação, planta baixa, cortes e detalhamentos conforme o interlocutor. De forma análoga, Brown propôs enxergar a arquitetura de software como um <strong>conjunto de diagramas com níveis progressivos de detalhe</strong> — do globo ao país, do país à cidade e da cidade à rua.
+      </p>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="data-label">O que a solução propõe</span>
+          <h3>Abordagem “Abstraction-First”</h3>
+          <p class="muted">
+            Antes de escolher ferramentas ou cores, a equipe adota um vocabulário mínimo e compartilhado de pessoas, sistemas, contêineres, componentes e elementos de código. O modelo é explicitamente independente de notação e de ferramenta: funciona no quadro branco, em post-its, no Structurizr ou em PlantUML.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="data-label">O que o modelo representa</span>
+          <h3>Estrutura Estática em Camadas</h3>
+          <p class="muted">
+            Um Sistema de Software é composto por um ou mais Contêineres (aplicações e repositórios de dados), cada qual contém um ou mais Componentes lógicos, implementados por elementos de Código. Pessoas interagem com esses sistemas no ecossistema.
+          </p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="data-label">O que o modelo resolve</span>
+          <h3>Uma pergunta por diagrama</h3>
+          <p class="muted">
+            Contexto e Contêineres costumam bastar para a maioria das equipes. Acrescente diagramas de Componentes ou Código quando o detalhe ajudar a responder uma pergunta concreta.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: SCROLLYTELLING — OS 4 NÍVEIS E ABSTRAÇÕES FUNDAMENTAIS -->
+    <section class="scrolly-section" id="zoom-c4">
+      <div class="section-head">
+        <span class="kicker">03 · Abstrações Fundamentais e Hierarquia de Zoom</span>
+        <h2>Do ecossistema ao código: navegue pelos níveis do Sistema de Internet Banking</h2>
+        <p>
+          Selecione um nível para explorar o exemplo didático de Internet Banking. Em telas maiores, rolar o texto também alterna o diagrama.
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic card-container" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <span class="data-label" id="scrolly-kicker">Vocabulário do modelo</span>
+              <h3 id="scrolly-title" style="margin: 0;">Elementos do Modelo C4</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Selecionar nível C4">
+              <button type="button" class="btn is-selected" aria-pressed="true" data-level-btn="0" onclick="jumpToStep(0)">Base</button>
+              <button type="button" class="btn" aria-pressed="false" data-level-btn="1" onclick="jumpToStep(1)">C1</button>
+              <button type="button" class="btn" aria-pressed="false" data-level-btn="2" onclick="jumpToStep(2)">C2</button>
+              <button type="button" class="btn" aria-pressed="false" data-level-btn="3" onclick="jumpToStep(3)">C3</button>
+              <button type="button" class="btn" aria-pressed="false" data-level-btn="4" onclick="jumpToStep(4)">C4</button>
+              <button type="button" class="btn" aria-pressed="false" data-level-btn="5" onclick="jumpToStep(5)">Apoio</button>
+            </div>
+          </div>
+
+          <div class="scrolly-svg-box" tabindex="0" role="region" aria-label="Diagrama C4 com rolagem horizontal">
+            <svg id="c4-zoom-svg" viewBox="0 0 640 360" role="img" aria-labelledby="scrolly-title">
+              <defs>
+                <marker id="scrolly-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+                <marker id="scrolly-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                </marker>
+              </defs>
+
+              <!-- STEP 0: ABSTRAÇÕES ANINHADAS -->
+              <g id="viz-step-0" class="scrolly-layer">
+                <rect class="c4-box-person" x="28" y="130" width="110" height="90" rx="10"></rect>
+                <text class="c4-txt-title" x="83" y="164" text-anchor="middle">Pessoa</text>
+                <text class="c4-txt-tech" x="83" y="181" text-anchor="middle">[Person]</text>
+                <text class="c4-txt-desc" x="83" y="200" text-anchor="middle">Usuário humano</text>
+
+                <line class="c4-line-active" x1="138" y1="175" x2="174" y2="175" marker-end="url(#scrolly-arrow)"></line>
+
+                <rect class="c4-box-system" x="180" y="28" width="430" height="304" rx="10"></rect>
+                <text class="c4-txt-title" x="200" y="54">1. Sistema de Software [Software System]</text>
+                <text class="c4-txt-desc" x="200" y="72">Entrega valor direto; unidade de mais alto nível</text>
+
+                <rect class="c4-box-container" x="205" y="92" width="380" height="220" rx="8"></rect>
+                <text class="c4-txt-title" x="225" y="118">2. Contêiner [Container: App ou Data Store]</text>
+                <text class="c4-txt-desc" x="225" y="136">Aplicação ou repositório de dados</text>
+
+                <rect class="c4-box-component" x="230" y="154" width="330" height="138" rx="6"></rect>
+                <text class="c4-txt-title" x="250" y="180">3. Componente [Component]</text>
+                <text class="c4-txt-desc" x="250" y="198">Agrupamento lógico de funcionalidades internas</text>
+
+                <rect class="c4-box-ext" x="255" y="214" width="280" height="60" rx="4"></rect>
+                <text class="c4-txt-title" x="395" y="240" text-anchor="middle">4. Código [Code]</text>
+                <text class="c4-txt-tech" x="395" y="258" text-anchor="middle">Classes, interfaces, funções (UML / IDE)</text>
+              </g>
+
+              <!-- STEP 1: NÍVEL 1 — CONTEXTO DO SISTEMA -->
+              <g id="viz-step-1" class="scrolly-layer is-hidden">
+                <rect class="c4-box-person" x="250" y="18" width="140" height="68" rx="8"></rect>
+                <text class="c4-txt-title" x="320" y="45" text-anchor="middle">Cliente Bancário</text>
+                <text class="c4-txt-tech" x="320" y="61" text-anchor="middle">[Pessoa]</text>
+                <text class="c4-txt-desc" x="320" y="76" text-anchor="middle">Correntista do banco</text>
+
+                <rect class="c4-box-system" x="215" y="138" width="210" height="92" rx="8"></rect>
+                <text class="c4-txt-title" x="320" y="168" text-anchor="middle">Internet Banking</text>
+                <text class="c4-txt-tech" x="320" y="186" text-anchor="middle">[Sistema de Software]</text>
+                <text class="c4-txt-desc" x="320" y="206" text-anchor="middle">Consulta saldos e realiza</text>
+                <text class="c4-txt-desc" x="320" y="220" text-anchor="middle">pagamentos online</text>
+
+                <rect class="c4-box-ext" x="34" y="252" width="166" height="78" rx="6"></rect>
+                <text class="c4-txt-title" x="117" y="280" text-anchor="middle">Sistema de E-mail</text>
+                <text class="c4-txt-tech" x="117" y="296" text-anchor="middle">[Sistema Externo]</text>
+                <text class="c4-txt-desc" x="117" y="313" text-anchor="middle">Microsoft Exchange interno</text>
+
+                <rect class="c4-box-ext" x="440" y="252" width="166" height="78" rx="6"></rect>
+                <text class="c4-txt-title" x="523" y="280" text-anchor="middle">Mainframe Bancário</text>
+                <text class="c4-txt-tech" x="523" y="296" text-anchor="middle">[Sistema Externo]</text>
+                <text class="c4-txt-desc" x="523" y="313" text-anchor="middle">Contas e transações centrais</text>
+
+                <line class="c4-line-active" x1="320" y1="86" x2="320" y2="134" marker-end="url(#scrolly-arrow)"></line>
+                <text class="c4-txt-rel" x="330" y="114">Consulta e paga</text>
+
+                <line class="c4-line-active" x1="240" y1="230" x2="155" y2="250" marker-end="url(#scrolly-arrow)"></line>
+                <text class="c4-txt-rel" x="135" y="232">Envia e-mail</text>
+
+                <line class="c4-line-active" x1="400" y1="230" x2="485" y2="250" marker-end="url(#scrolly-arrow)"></line>
+                <text class="c4-txt-rel" x="462" y="232">Consulta contas</text>
+              </g>
+
+              <!-- STEP 2: NÍVEL 2 — CONTÊINERES -->
+              <g id="viz-step-2" class="scrolly-layer is-hidden">
+                <rect class="c4-box-person" x="28" y="90" width="110" height="66" rx="8"></rect>
+                <text class="c4-txt-title" x="83" y="118" text-anchor="middle">Cliente</text>
+                <text class="c4-txt-tech" x="83" y="135" text-anchor="middle">[Pessoa]</text>
+
+                <rect class="c4-boundary" x="165" y="16" width="320" height="328" rx="8"></rect>
+                <text class="c4-txt-warn" x="178" y="35">Internet Banking [Sistema]</text>
+
+                <rect class="c4-box-container" x="184" y="48" width="134" height="66" rx="6"></rect>
+                <text class="c4-txt-title" x="251" y="72" text-anchor="middle">Web App</text>
+                <text class="c4-txt-tech" x="251" y="88" text-anchor="middle">[Java, Spring MVC]</text>
+                <text class="c4-txt-desc" x="251" y="103" text-anchor="middle">Entrega a SPA</text>
+
+                <rect class="c4-box-container" x="336" y="48" width="134" height="66" rx="6"></rect>
+                <text class="c4-txt-title" x="403" y="72" text-anchor="middle">Single-Page App</text>
+                <text class="c4-txt-tech" x="403" y="88" text-anchor="middle">[JS, Angular]</text>
+                <text class="c4-txt-desc" x="403" y="103" text-anchor="middle">UI no navegador</text>
+
+                <rect class="c4-box-container" x="184" y="148" width="134" height="66" rx="6"></rect>
+                <text class="c4-txt-title" x="251" y="172" text-anchor="middle">Mobile App</text>
+                <text class="c4-txt-tech" x="251" y="188" text-anchor="middle">[C#, Xamarin]</text>
+                <text class="c4-txt-desc" x="251" y="203" text-anchor="middle">App iOS/Android</text>
+
+                <rect class="c4-box-container" x="336" y="148" width="134" height="66" rx="6"></rect>
+                <text class="c4-txt-title" x="403" y="172" text-anchor="middle">API Application</text>
+                <text class="c4-txt-tech" x="403" y="188" text-anchor="middle">[Java]</text>
+                <text class="c4-txt-desc" x="403" y="203" text-anchor="middle">Endpoints JSON</text>
+
+                <rect class="c4-box-container" x="254" y="252" width="150" height="72" rx="6"></rect>
+                <text class="c4-txt-title" x="329" y="278" text-anchor="middle">Database</text>
+                <text class="c4-txt-tech" x="329" y="294" text-anchor="middle">[SQL Database]</text>
+                <text class="c4-txt-desc" x="329" y="310" text-anchor="middle">Credenciais e logs</text>
+
+                <rect class="c4-box-ext" x="506" y="84" width="116" height="68" rx="6"></rect>
+                <text class="c4-txt-title" x="564" y="112" text-anchor="middle">E-Mail</text>
+                <text class="c4-txt-tech" x="564" y="128" text-anchor="middle">[Externo]</text>
+
+                <rect class="c4-box-ext" x="506" y="188" width="116" height="68" rx="6"></rect>
+                <text class="c4-txt-title" x="564" y="216" text-anchor="middle">Mainframe</text>
+                <text class="c4-txt-tech" x="564" y="232" text-anchor="middle">[Externo]</text>
+
+                <line class="c4-line-active" x1="138" y1="108" x2="180" y2="82" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="138" y1="134" x2="180" y2="176" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="318" y1="81" x2="332" y2="81" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="403" y1="114" x2="403" y2="144" marker-end="url(#scrolly-arrow)"></line>
+                <text class="c4-txt-rel" x="410" y="134">JSON/HTTPS</text>
+                <line class="c4-line-active" x1="318" y1="181" x2="332" y2="181" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="382" y1="214" x2="345" y2="248" marker-end="url(#scrolly-arrow)"></line>
+                <text class="c4-txt-rel" x="378" y="236">JDBC</text>
+                <line class="c4-line-sec" x1="470" y1="168" x2="502" y2="122" marker-end="url(#scrolly-arrow-muted)"></line>
+                <line class="c4-line-sec" x1="470" y1="194" x2="502" y2="218" marker-end="url(#scrolly-arrow-muted)"></line>
+              </g>
+
+              <!-- STEP 3: NÍVEL 3 — COMPONENTES DA SPA -->
+              <g id="viz-step-3" class="scrolly-layer is-hidden">
+                <rect class="c4-box-ext" x="28" y="20" width="180" height="58" rx="6"></rect>
+                <text class="c4-txt-title" x="118" y="45" text-anchor="middle">Web Application</text>
+                <text class="c4-txt-tech" x="118" y="62" text-anchor="middle">[Contêiner: Spring MVC]</text>
+
+                <rect class="c4-boundary" x="70" y="102" width="500" height="162" rx="8"></rect>
+                <text class="c4-txt-warn" x="86" y="122">Single-Page App [Contêiner: JavaScript / Angular]</text>
+
+                <rect class="c4-box-component" x="90" y="138" width="142" height="60" rx="6"></rect>
+                <text class="c4-txt-title" x="161" y="162" text-anchor="middle">Sign In Controller</text>
+                <text class="c4-txt-tech" x="161" y="179" text-anchor="middle">[Componente: MVC]</text>
+
+                <rect class="c4-box-component" x="406" y="138" width="146" height="60" rx="6"></rect>
+                <text class="c4-txt-title" x="479" y="162" text-anchor="middle">Accounts Summary</text>
+                <text class="c4-txt-tech" x="479" y="179" text-anchor="middle">[Componente: Controller]</text>
+
+                <rect class="c4-box-component" x="90" y="208" width="142" height="46" rx="6"></rect>
+                <text class="c4-txt-title" x="161" y="234" text-anchor="middle">Security Service</text>
+
+                <rect class="c4-box-component" x="316" y="208" width="196" height="46" rx="6"></rect>
+                <text class="c4-txt-title" x="414" y="234" text-anchor="middle">Banking API Facade</text>
+
+                <rect class="c4-box-ext" x="316" y="286" width="196" height="56" rx="6"></rect>
+                <text class="c4-txt-title" x="414" y="310" text-anchor="middle">API Application</text>
+                <text class="c4-txt-tech" x="414" y="327" text-anchor="middle">[Contêiner: Java]</text>
+
+                <line class="c4-line-active" x1="118" y1="78" x2="145" y2="134" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="161" y1="198" x2="161" y2="205" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="232" y1="231" x2="312" y2="231" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="458" y1="198" x2="435" y2="206" marker-end="url(#scrolly-arrow)"></line>
+                <line class="c4-line-active" x1="414" y1="254" x2="414" y2="282" marker-end="url(#scrolly-arrow)"></line>
+                <text class="c4-txt-rel" x="424" y="274">async, JSON/HTTPS</text>
+              </g>
+
+              <!-- STEP 4: NÍVEL 4 — CÓDIGO (OPCIONAL / IDE) -->
+              <g id="viz-step-4" class="scrolly-layer is-hidden">
+                <rect class="c4-boundary" x="60" y="24" width="520" height="310" rx="8"></rect>
+                <text class="c4-txt-warn" x="78" y="46">Banking API Facade [Componente — Zoom Nível 4: Classes &amp; Interfaces]</text>
+
+                <rect class="c4-box-container" x="92" y="76" width="206" height="106" rx="4"></rect>
+                <text class="c4-txt-tech" x="195" y="96" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+                <text class="c4-txt-title" x="195" y="114" text-anchor="middle">IBankingGateway</text>
+                <line class="c4-line" x1="92" y1="124" x2="298" y2="124"></line>
+                <text class="c4-txt-desc" x="104" y="142">+ fetchAccounts(token)</text>
+                <text class="c4-txt-desc" x="104" y="160">+ authenticate(creds)</text>
+
+                <rect class="c4-box-component" x="348" y="76" width="206" height="106" rx="4"></rect>
+                <text class="c4-txt-tech" x="451" y="96" text-anchor="middle">[Class · TypeScript]</text>
+                <text class="c4-txt-title" x="451" y="114" text-anchor="middle">HttpBankingFacade</text>
+                <line class="c4-line" x1="348" y1="124" x2="554" y2="124"></line>
+                <text class="c4-txt-desc" x="360" y="142">- httpClient: HttpClient</text>
+                <text class="c4-txt-desc" x="360" y="160">+ retryWithBackoff()</text>
+
+                <rect class="c4-box-ext" x="215" y="220" width="210" height="86" rx="4"></rect>
+                <text class="c4-txt-tech" x="320" y="240" text-anchor="middle">[DTO / Modelo de Domínio]</text>
+                <text class="c4-txt-title" x="320" y="258" text-anchor="middle">AccountSummaryDto</text>
+                <line class="c4-line" x1="215" y1="268" x2="425" y2="268"></line>
+                <text class="c4-txt-desc" x="228" y="288">accountId, balance, currency</text>
+
+                <line class="c4-line-sec" x1="348" y1="128" x2="302" y2="128" marker-end="url(#scrolly-arrow-muted)"></line>
+                <line class="c4-line-active" x1="410" y1="182" x2="352" y2="216" marker-end="url(#scrolly-arrow)"></line>
+              </g>
+
+              <!-- STEP 5: DIAGRAMAS COMPLEMENTARES -->
+              <g id="viz-step-5" class="scrolly-layer is-hidden">
+                <rect class="c4-box-system" x="28" y="34" width="182" height="286" rx="8"></rect>
+                <text class="c4-txt-title" x="119" y="64" text-anchor="middle">System Landscape</text>
+                <text class="c4-txt-tech" x="119" y="84" text-anchor="middle">[Visão Corporativa]</text>
+                <text class="c4-txt-desc" x="119" y="120" text-anchor="middle">Amplia o Nível 1</text>
+                <text class="c4-txt-desc" x="119" y="138" text-anchor="middle">sem um único foco.</text>
+                <text class="c4-txt-desc" x="119" y="170" text-anchor="middle">Mostra os</text>
+                <text class="c4-txt-desc" x="119" y="188" text-anchor="middle">sistemas no escopo</text>
+                <text class="c4-txt-desc" x="119" y="206" text-anchor="middle">e suas conexões.</text>
+
+                <rect class="c4-box-container" x="229" y="34" width="182" height="286" rx="8"></rect>
+                <text class="c4-txt-title" x="320" y="64" text-anchor="middle">Dynamic Diagram</text>
+                <text class="c4-txt-tech" x="320" y="84" text-anchor="middle">[Fluxo Numerado]</text>
+                <text class="c4-txt-desc" x="320" y="120" text-anchor="middle">1. Cliente envia login</text>
+                <text class="c4-txt-desc" x="320" y="142" text-anchor="middle">2. Facade chama API</text>
+                <text class="c4-txt-desc" x="320" y="164" text-anchor="middle">3. API valida no SQL</text>
+                <text class="c4-txt-desc" x="320" y="202" text-anchor="middle">Mostra colaboração em</text>
+                <text class="c4-txt-desc" x="320" y="220" text-anchor="middle">tempo de execução.</text>
+
+                <rect class="c4-box-component" x="430" y="34" width="182" height="286" rx="8"></rect>
+                <text class="c4-txt-title" x="521" y="64" text-anchor="middle">Deployment Diagram</text>
+                <text class="c4-txt-tech" x="521" y="84" text-anchor="middle">[Infraestrutura]</text>
+                <text class="c4-txt-desc" x="521" y="120" text-anchor="middle">Mapeia instâncias</text>
+                <text class="c4-txt-desc" x="521" y="138" text-anchor="middle">para nós de execução</text>
+                <text class="c4-txt-desc" x="521" y="156" text-anchor="middle">em um ambiente,</text>
+                <text class="c4-txt-desc" x="521" y="174" text-anchor="middle">como produção ou</text>
+                <text class="c4-txt-desc" x="521" y="192" text-anchor="middle">homologação.</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="scrolly-meta">
+            <div class="well">
+              <span class="data-label">Pergunta que responde</span>
+              <div id="scrolly-question" style="font-size: 0.94rem; margin-top: var(--space-xs);">Quais blocos conceituais compõem o vocabulário do modelo?</div>
+            </div>
+            <div class="well">
+              <span class="data-label">Público-Alvo Principal</span>
+              <div id="scrolly-audience" style="font-size: 0.94rem; margin-top: var(--space-xs); color: var(--tertiary);">Toda a equipe de produto e tecnologia</div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="scrolly-steps"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: LABORATÓRIO DIAGRAM-AS-CODE & ESTUDOS DE CASO -->
+    <section class="section" id="laboratorio">
+      <div class="section-head">
+        <span class="kicker">04 · Do Modelo à Prática Ágil (Diagram-as-Code)</span>
+        <h2>Explore os elementos e o código por trás de diagramas versionados em Git</h2>
+        <p>
+          Diagramas como código podem ser versionados no Git, revisados em pull requests e gerados em CI. O laboratório mostra o código de cada exemplo em C4-PlantUML, Structurizr DSL e Mermaid.
+        </p>
+      </div>
+
+      <div class="controls-bar panel">
+        <div class="control-group">
+          <span class="data-label">Exemplo didático</span>
+          <div class="btn-row" role="group" aria-label="Escolher sistema">
+            <button type="button" class="btn is-selected" aria-pressed="true" data-case="banking" onclick="setLabCase('banking')">Internet Banking System</button>
+            <button type="button" class="btn" aria-pressed="false" data-case="shopswift" onclick="setLabCase('shopswift')">ShopSwift Checkout</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="data-label">Notação Textual</span>
+          <div class="btn-row" role="group" aria-label="Escolher notação">
+            <button type="button" class="btn is-selected" aria-pressed="true" data-syntax="plantuml" onclick="setLabSyntax('plantuml')">C4-PlantUML</button>
+            <button type="button" class="btn" aria-pressed="false" data-syntax="structurizr" onclick="setLabSyntax('structurizr')">Structurizr DSL</button>
+            <button type="button" class="btn" aria-pressed="false" data-syntax="mermaid" onclick="setLabSyntax('mermaid')">Mermaid C4</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="panel">
+          <span class="data-label">Elementos Arquiteturais (clique para inspecionar)</span>
+          <div class="node-grid" id="lab-nodes" style="margin-top: var(--space-md);"></div>
+
+          <div class="well" id="lab-inspector" style="margin-top: var(--space-lg);">
+            <span class="data-label">Inspetor do Elemento Selecionado</span>
+            <h3 id="insp-name" style="margin: var(--space-xs) 0;">Single-Page App</h3>
+            <p id="insp-desc" class="muted" style="margin-bottom: var(--space-sm);">Fornece toda a funcionalidade de internet banking aos clientes via navegador.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="status-chip" id="insp-type">Contêiner (C2)</span>
+              <span class="status-chip" id="insp-tech">JavaScript, Angular</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <span class="data-label" id="code-title">C4-PlantUML · Definição Versionável</span>
+            <span class="status-chip is-positive" id="code-badge">Macros C4 e legenda</span>
+          </div>
+          <pre class="code-pre"><code id="lab-code"></code></pre>
+          <p id="syntax-note" class="muted" style="margin: var(--space-md) 0 0; font-size: 0.9rem;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: COMPARATIVO ENTRE MODELOS E NOTAÇÕES -->
+    <section class="section" id="comparativo">
+      <div class="section-head">
+        <span class="kicker">05 · Ecossistema de Linguagens Arquiteturais</span>
+        <h2>Onde o Modelo C4 se encaixa frente a UML, ArchiMate e o Modelo 4+1</h2>
+        <p>
+          As abordagens podem ser usadas juntas. O C4 organiza visões por escopo. A UML oferece notações para estrutura e comportamento. ArchiMate e 4+1 ajudam a responder perguntas sobre arquitetura corporativa e diferentes interesses de um sistema.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensão</th>
+              <th>Modelo C4</th>
+              <th>UML</th>
+              <th>ArchiMate</th>
+              <th>4+1 View Model (Kruchten)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-highlighted">
+              <td><strong>Objetivo Principal</strong></td>
+              <td>Comunicação clara em múltiplos níveis de zoom</td>
+              <td>Modelagem de estrutura e comportamento</td>
+              <td>Arquitetura corporativa integrada (Negócio à TI)</td>
+              <td>Capturar decisões funcionais e não funcionais por stakeholder</td>
+            </tr>
+            <tr>
+              <td><strong>Curva de Aprendizagem</strong></td>
+              <td>Baixa (caixas, linhas e rótulos claros)</td>
+              <td>Depende dos tipos de diagrama adotados</td>
+              <td>Alta (ícones e setas pouco intuitivos sem treino)</td>
+              <td>Moderada (exige disciplina entre 5 visões)</td>
+            </tr>
+            <tr>
+              <td><strong>Metamodelo / Catálogo</strong></td>
+              <td>Abstrações definidas pelo C4. Reutilização depende da ferramenta</td>
+              <td>Metamodelo definido na especificação UML</td>
+              <td>Metamodelo definido na especificação ArchiMate</td>
+              <td>Organização por visões. A notação é uma escolha da equipe</td>
+            </tr>
+            <tr>
+              <td><strong>Visões / Níveis Centrais</strong></td>
+              <td>Contexto, Contêiner, Componente, Código + 3 de apoio</td>
+              <td>Classes, Sequência, Atividades, Implantação, etc.</td>
+              <td>Estratégia, Negócio, Aplicação, Tecnologia, Motivação</td>
+              <td>Lógica, Desenvolvimento, Processo, Física + Cenários</td>
+            </tr>
+            <tr>
+              <td><strong>Ponto Forte</strong></td>
+              <td>Onboarding rápido e alinhamento time-negócio sobre um software</td>
+              <td>Detalhe de classes (C4 Nível 4) e sequências algorítmicas</td>
+              <td>Análise de impacto corporativo e rastreabilidade estratégica</td>
+              <td>Organiza preocupações como concorrência e implantação</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="advisor-box">
+        <div class="panel">
+          <span class="data-label">Conselheiro de Visão · Selecione uma dúvida arquitetural</span>
+          <div class="scenario-list" id="scenario-list" style="margin-top: var(--space-md);">
+            <button type="button" class="scenario-btn is-selected" aria-pressed="true" data-sc="0" onclick="selectScenario(0)">
+              “Quais aplicações existem na empresa, quem é o dono e quais processos de negócio elas sustentam?”
+            </button>
+            <button type="button" class="scenario-btn" aria-pressed="false" data-sc="1" onclick="selectScenario(1)">
+              “Como este novo produto é construído, quais bancos/APIs ele possui e com quem se integra?”
+            </button>
+            <button type="button" class="scenario-btn" aria-pressed="false" data-sc="2" onclick="selectScenario(2)">
+              “Como os processos concorrentes sincronizam em runtime e onde estão os gargalos de latência?”
+            </button>
+            <button type="button" class="scenario-btn" aria-pressed="false" data-sc="3" onclick="selectScenario(3)">
+              “Quais métodos e assinaturas exatas existem dentro do módulo de faturamento?”
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" id="scenario-output">
+          <span class="data-label">Recomendação Fundamentada</span>
+          <h3 id="adv-choice" style="color: var(--primary); margin: var(--space-xs) 0 var(--space-sm);">ArchiMate (+ Visão de Portfólio)</h3>
+          <p id="adv-why" style="margin-bottom: var(--space-md);"></p>
+          <div class="well">
+            <span class="data-label">Ponte com o C4</span>
+            <p id="adv-bridge" class="muted" style="margin: var(--space-xs) 0 0; font-size: 0.94rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6: DESAFIOS ATUAIS E AUDITORIA DE ANTIPADRÕES -->
+    <section class="section" id="desafios">
+      <div class="section-head">
+        <span class="kicker">06 · Manutenção da documentação</span>
+        <h2>Desafios para manter os diagramas atualizados</h2>
+        <p>
+          À medida que sistemas e integrações mudam, a equipe precisa revisar o escopo dos diagramas e decidir quais detalhes vale a pena manter.
+        </p>
+      </div>
+
+      <div class="challenges-grid">
+        <article class="challenge-card">
+          <span class="challenge-num">DESAFIO 01 · DERIVA ARQUITETURAL</span>
+          <h3>Documentação “Shelf-ware” e Architecture Drift</h3>
+          <p class="muted">
+            A documentação fica defasada quando uma mudança de arquitetura não chega ao diagrama. Revisar o código e o diagrama no mesmo pull request ajuda a detectar divergências. Testes de arquitetura podem verificar regras específicas, como dependências entre módulos.
+          </p>
+        </article>
+
+        <article class="challenge-card">
+          <span class="challenge-num">DESAFIO 02 · AUSÊNCIA DE METAMODELO</span>
+          <h3>Reutilização de elementos entre diagramas</h3>
+          <p class="muted">
+            Em diagramas mantidos separadamente, renomear um serviço pode exigir várias edições manuais. No Structurizr DSL, as visões reutilizam elementos de um modelo compartilhado.
+          </p>
+        </article>
+
+        <article class="challenge-card">
+          <span class="challenge-num">DESAFIO 03 · ESCALA CLOUD-NATIVE</span>
+          <h3>Diagramas em sistemas distribuídos</h3>
+          <p class="muted">
+            Divida diagramas extensos por domínio ou por pergunta. Catálogos de serviços, análise de código e rastros de execução podem ajudar a identificar dependências a documentar.
+          </p>
+        </article>
+
+        <article class="challenge-card">
+          <span class="challenge-num">DESAFIO 04 · FADIGA DOS NÍVEIS 3 E 4</span>
+          <h3>Custo de manutenção nos níveis profundos</h3>
+          <p class="muted">
+            Detalhes de componentes e classes mudam com o código. Mantenha os diagramas que a equipe consulta e considere gerar os detalhes de implementação sob demanda.
+          </p>
+        </article>
+
+        <article class="challenge-card">
+          <span class="challenge-num">DESAFIO 05 · FRONTEIRA CORPORATIVA</span>
+          <h3>Lacuna em estratégia, governança e negócio</h3>
+          <p class="muted">
+            O C4 descreve a arquitetura de software. Quando a pergunta envolve metas, capacidades de negócio ou migração, considere uma visão de arquitetura corporativa em ArchiMate. Para detalhar processos de negócio, BPMN pode complementar o modelo.
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERATIVO 3: AUDITORIA DE ANTIPADRÕES -->
+      <div class="audit-layout">
+        <div class="panel">
+          <span class="data-label">Autodiagnóstico · Marque os sintomas presentes na sua documentação</span>
+          <h3 style="margin-top: var(--space-xs);">Auditoria de Antipadrões C4</h3>
+          <div class="audit-items" id="audit-items" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="panel" style="position: sticky; top: var(--space-lg);">
+          <span class="data-label">Itens marcados para revisão</span>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: var(--space-xs);">
+            <div class="metric-value" id="audit-score" aria-live="polite">0 de 6</div>
+            <span class="status-chip is-positive" id="audit-badge">Nenhum item marcado</span>
+          </div>
+          <p id="audit-summary" class="muted" style="font-size: 0.95rem;">
+            Marque os itens que você encontrou para ver ações de revisão.
+          </p>
+          <div class="well" id="audit-actions" style="margin-top: var(--space-md);">
+            <span class="data-label">Plano de Ação Recomendado</span>
+            <ul id="audit-action-list" style="margin: var(--space-sm) 0 0; padding-left: 1.2rem; color: var(--on-surface-variant); font-size: 0.9rem;">
+              <li>Mantenha os diagramas C1 e C2 versionados no repositório junto aos ADRs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <h2>Referências</h2>
+      <ul class="sources-list">
+        <li><a href="https://c4model.com/">Simon Brown — Modelo C4 e diagramas de arquitetura de software</a></li>
+        <li><a href="https://c4model.com/faq">Cronologia e evolução do modelo</a></li>
+        <li><a href="https://c4model.com/diagrams/checklist">Checklist de revisão de diagramas do C4</a></li>
+        <li><a href="https://github.com/plantuml-stdlib/C4-PlantUML">C4-PlantUML</a></li>
+        <li><a href="https://docs.structurizr.com/dsl/language">Referência do Structurizr DSL</a></li>
+        <li><a href="https://mermaid.js.org/syntax/c4.html">Sintaxe C4 do Mermaid</a></li>
+        <li><a href="https://www.omg.org/spec/UML/2.5.1">OMG — UML 2.5.1</a></li>
+        <li><a href="https://pubs.opengroup.org/architecture/archimate32-doc/">The Open Group — ArchiMate 3.2</a></li>
+        <li><a href="https://doi.org/10.1109/52.469759">Philippe Kruchten — The 4+1 View Model of Architecture</a></li>
+      </ul>
+
+      <section class="author-footer" id="autor" aria-labelledby="autor-nome">
+        <div>
+          <span class="data-label">Autor do guia</span>
+          <h2 id="autor-nome">Franklin Leandro Martins</h2>
+        </div>
+        <nav class="author-links" aria-label="Contato e projetos do autor">
+          <a href="mailto:frank@franklem.com">frank@franklem.com</a>
+          <a href="https://github.com/franklinlem">GitHub</a>
+          <a href="https://franklem.com/" rel="author">Portfólio</a>
+        </nav>
+      </section>
+    </footer>
+  </div>
+
+  <script>
+    // ═══ DADOS DO SCROLLYTELLING (BASEADOS NAS FONTES) ═══
+    const STEPS = [
+      {
+        kicker: `Vocabulário do modelo`,
+        title: `Elementos do Modelo C4`,
+        body: `O Modelo C4 apoia-se em um conjunto enxuto e aninhado de conceitos: pessoas usam sistemas de software. Um sistema contém aplicações ou repositórios de dados chamados contêineres. Cada contêiner pode ser detalhado em componentes, que são implementados em código.`,
+        question: `Quais blocos conceituais compõem o vocabulário do modelo?`,
+        audience: `Toda a equipe de produto e tecnologia`
+      },
+      {
+        kicker: `Nível 1 · Diagrama de Contexto (O Globo)`,
+        title: `Sistema de Internet Banking no seu ecossistema`,
+        body: `Mostra o sistema em foco como uma única caixa central, cercada pelos usuários que o operam (Cliente Bancário) e pelos sistemas externos com os quais se integra (Sistema de E-mail Exchange e Mainframe Bancário). Nenhum detalhe tecnológico interno aparece aqui.`,
+        question: `O que é este sistema, quem o utiliza e de quais sistemas externos ele depende?`,
+        audience: `Todos os públicos — executivos, clientes, produto e engenharia`
+      },
+      {
+        kicker: `Nível 2 · Diagrama de Contêineres (A Cidade)`,
+        title: `Aplicações, dados e escolhas tecnológicas`,
+        body: `Ao dar zoom dentro do Internet Banking, surgem os contêineres: Web App (Java/Spring MVC), Single-Page App (Angular), Mobile App (Xamarin), API Application (Java) e Banco de Dados SQL. O contêiner C4 pode ser uma aplicação ou um repositório de dados. Docker é uma possível tecnologia de implantação.`,
+        question: `Quais aplicações e repositórios formam o sistema e como eles se comunicam?`,
+        audience: `Arquitetos, engenheiros de plataforma (DevOps) e desenvolvedores`
+      },
+      {
+        kicker: `Nível 3 · Diagrama de Componentes (A Rua)`,
+        title: `Decompondo a Single-Page App por responsabilidade`,
+        body: `Dando zoom no contêiner Angular, revelam-se os blocos lógicos internos: Sign In Controller usa o Security Service para iniciar a sessão. O Security Service e o Accounts Summary Controller usam o Banking API Facade para se comunicar com a API, mantendo os vizinhos externos visíveis como âncora de contexto.`,
+        question: `Como um contêiner específico é organizado internamente em módulos e padrões?`,
+        audience: `Desenvolvedores e líderes técnicos daquele contêiner`
+      },
+      {
+        kicker: `Nível 4 · Diagrama de Código (A Casa)`,
+        title: `Classes, interfaces e quando pular este nível`,
+        body: `Desce ao detalhe de implementação (diagramas de classes UML ou diagramas ER) para um único componente. Em equipes ágeis, esse nível pode ser gerado sob demanda com uma IDE ou outra ferramenta de análise.`,
+        question: `Como um componente específico é implementado classe por classe?`,
+        audience: `Desenvolvedores (raramente desenhado manualmente)`
+      },
+      {
+        kicker: `Visões Complementares · Além dos 4 Cs`,
+        title: `System Landscape, Dynamic e Deployment`,
+        body: `Para responder a questões fora da estrutura estática, o modelo oferece três visões de apoio: System Landscape (mapa de pessoas e sistemas dentro de um escopo), Dynamic (sequência numerada de um caso de uso como redefinição de senha) e Deployment (mapeamento das instâncias de sistemas ou contêineres na infraestrutura de um ambiente).`,
+        question: `Qual o panorama corporativo, o fluxo em runtime e a topologia de infraestrutura?`,
+        audience: `Arquitetos corporativos, SREs e engenheiros de integração`
+      }
+    ];
+
+    // ═══ ESTUDOS DE CASO E DIAGRAM-AS-CODE (DAS FONTES) ═══
+    const LAB_DATA = {
+      banking: {
+        nodes: [
+          { id: `customer`, name: `Cliente Bancário`, type: `Pessoa`, tech: `Ator Humano`, desc: `Cliente do banco com contas pessoais que acessa o portal ou aplicativo móvel para consultar saldos e transações.` },
+          { id: `spa`, name: `Single-Page App`, type: `Contêiner (C2)`, tech: `JavaScript, Angular`, desc: `Executa no navegador do cliente entregando toda a interface interativa do Internet Banking.` },
+          { id: `api`, name: `API Application`, type: `Contêiner (C2)`, tech: `Java`, desc: `Expõe endpoints JSON/HTTPS para SPA e Mobile App, orquestrando regras e integrando com o Mainframe.` },
+          { id: `db`, name: `Database`, type: `Contêiner (C2)`, tech: `SQL Database (JDBC)`, desc: `Armazena registros de usuários, hashes de senhas e logs de acesso.` },
+          { id: `facade`, name: `Banking API Facade`, type: `Componente (C3)`, tech: `JavaScript, Angular`, desc: `Aplica o padrão Facade dentro da SPA para centralizar chamadas, tratamento de erros e contratos com a API.` },
+          { id: `sec`, name: `Security Service`, type: `Componente (C3)`, tech: `JavaScript, Angular`, desc: `Coordena o login e a sessão na interface. A API valida as credenciais e aplica a autorização.` }
+        ],
+        code: {
+          plantuml: `@startuml
+!include <C4/C4_Container>
+
+title Contêineres — Internet Banking
+Person(customer, "Cliente bancário", "Correntista do banco")
+System_Ext(email, "Sistema de E-mail", "Envia notificações")
+System_Ext(mainframe, "Mainframe Bancário", "Mantém contas e transações")
+System_Boundary(banking, "Internet Banking") {
+  Container(web, "Web App", "Java / Spring MVC", "Entrega a SPA")
+  Container(spa, "Single-Page App", "JavaScript / Angular", "Interface no navegador")
+  Container(mobile, "Mobile App", "C# / Xamarin", "App iOS e Android")
+  Container(api, "API Application", "Java", "API bancária")
+  ContainerDb(db, "Database", "SQL", "Armazena hashes de senhas e logs")
+}
+
+Rel(customer, web, "Abre o portal", "HTTPS")
+Rel(customer, spa, "Consulta contas", "Navegador")
+Rel(customer, mobile, "Usa o aplicativo", "Dispositivo móvel")
+Rel(web, spa, "Entrega os arquivos da SPA", "HTTPS")
+Rel(spa, api, "Consulta contas", "JSON/HTTPS")
+Rel(mobile, api, "Consulta contas", "JSON/HTTPS")
+Rel(api, db, "Lê e grava dados", "JDBC")
+Rel(api, email, "Solicita notificações", "SMTP")
+Rel(api, mainframe, "Consulta dados bancários", "XML/HTTPS")
+
+SHOW_LEGEND()
+@enduml`,
+          structurizr: `workspace "Internet Banking" {
+  model {
+    customer = person "Cliente bancário" "Correntista do banco"
+    email = softwareSystem "Sistema de E-mail" "Envia notificações"
+    mainframe = softwareSystem "Mainframe Bancário" "Mantém contas e transações"
+    banking = softwareSystem "Internet Banking" {
+      web = container "Web App" "Entrega a SPA" "Java / Spring MVC"
+      spa = container "Single-Page App" "Interface no navegador" "JavaScript / Angular"
+      mobile = container "Mobile App" "App iOS e Android" "C# / Xamarin"
+      api = container "API Application" "API bancária" "Java"
+      db = container "Database" "Armazena hashes de senhas e logs" "SQL"
+    }
+
+    customer -> web "Abre o portal" "HTTPS"
+    customer -> spa "Consulta contas" "Navegador"
+    customer -> mobile "Usa o aplicativo" "Dispositivo móvel"
+    web -> spa "Entrega os arquivos da SPA" "HTTPS"
+    spa -> api "Consulta contas" "JSON/HTTPS"
+    mobile -> api "Consulta contas" "JSON/HTTPS"
+    api -> db "Lê e grava dados" "JDBC"
+    api -> email "Solicita notificações" "SMTP"
+    api -> mainframe "Consulta dados bancários" "XML/HTTPS"
+  }
+  views {
+    container banking "Containers" {
+      include *
+      autoLayout
+    }
+  }
+}`,
+          mermaid: `C4Container
+  title Contêineres — Internet Banking
+  Person(customer, "Cliente bancário", "Correntista do banco")
+  System_Ext(email, "Sistema de E-mail", "Envia notificações")
+  System_Ext(mainframe, "Mainframe Bancário", "Mantém contas e transações")
+  System_Boundary(banking, "Internet Banking") {
+    Container(web, "Web App", "Java / Spring MVC", "Entrega a SPA")
+    Container(spa, "Single-Page App", "JavaScript / Angular", "Interface no navegador")
+    Container(mobile, "Mobile App", "C# / Xamarin", "App iOS e Android")
+    Container(api, "API Application", "Java", "API bancária")
+    ContainerDb(db, "Database", "SQL", "Armazena hashes de senhas e logs")
+  }
+
+  Rel(customer, web, "Abre o portal", "HTTPS")
+  Rel(customer, spa, "Consulta contas", "Navegador")
+  Rel(customer, mobile, "Usa o aplicativo", "Dispositivo móvel")
+  Rel(web, spa, "Entrega os arquivos da SPA", "HTTPS")
+  Rel(spa, api, "Consulta contas", "JSON/HTTPS")
+  Rel(mobile, api, "Consulta contas", "JSON/HTTPS")
+  Rel(api, db, "Lê e grava dados", "JDBC")
+  Rel(api, email, "Solicita notificações", "SMTP")
+  Rel(api, mainframe, "Consulta dados bancários", "XML/HTTPS")`
+        }
+      },
+      shopswift: {
+        nodes: [
+          { id: `buyer`, name: `Cliente`, type: `Pessoa`, tech: `Ator humano`, desc: `Finaliza compras na loja.` },
+          { id: `bff`, name: `Checkout BFF`, type: `Contêiner (C2)`, tech: `Node.js / Express`, desc: `Backend-for-Frontend que agrega dados de carrinho e checkout para o front-end web.` },
+          { id: `order_api`, name: `Order API`, type: `Contêiner (C2)`, tech: `Java / Spring Boot`, desc: `Executa as regras centrais de pedido, reserva de estoque via SOAP/XML e cobrança no Stripe.` },
+          { id: `pg`, name: `Order Database`, type: `Contêiner (C2)`, tech: `PostgreSQL`, desc: `Persiste estado de pedidos e históricos de carrinho via JDBC.` },
+          { id: `redis`, name: `Session Cache`, type: `Contêiner (C2)`, tech: `Redis`, desc: `Mantém dados temporários de sessão e carrinho em memória via TCP.` },
+          { id: `worker`, name: `Payment Worker`, type: `Contêiner (C2)`, tech: `Python (Async)`, desc: `Processa webhooks assíncronos do Stripe Payment Gateway e atualiza o estado do pedido pela Order API.` }
+        ],
+        code: {
+          plantuml: `@startuml
+!include <C4/C4_Container>
+
+title Contêineres — ShopSwift Checkout
+Person(customer, "Cliente", "Finaliza compras na loja")
+System_Ext(stripe, "Stripe", "Processa pagamentos")
+System_Ext(inventory, "Sistema de Estoque", "Reserva itens do pedido")
+System_Boundary(shopswift, "ShopSwift Checkout") {
+  Container(bff, "Checkout BFF", "Node.js / Express", "Atende a interface de checkout")
+  Container(api, "Order API", "Java / Spring Boot", "Aplica regras de pedido")
+  ContainerDb(db, "Order Database", "PostgreSQL", "Armazena pedidos e carrinhos")
+  ContainerDb(cache, "Session Cache", "Redis", "Armazena sessões temporárias")
+  Container(worker, "Payment Worker", "Python", "Recebe eventos de pagamento")
+}
+
+Rel(customer, bff, "Envia checkout", "JSON/HTTPS")
+Rel(bff, api, "Envia dados do pedido", "gRPC")
+Rel(api, db, "Lê e grava pedidos", "JDBC")
+Rel(api, cache, "Lê e grava sessões", "RESP/TCP")
+Rel(api, inventory, "Reserva itens", "SOAP/XML")
+Rel(api, stripe, "Solicita pagamento", "HTTPS")
+Rel(stripe, worker, "Envia eventos de pagamento", "Webhook HTTPS")
+Rel(worker, api, "Atualiza o estado do pedido", "JSON/HTTPS")
+
+SHOW_LEGEND()
+@enduml`,
+          structurizr: `workspace "ShopSwift Checkout" {
+  model {
+    customer = person "Cliente" "Finaliza compras na loja"
+    stripe = softwareSystem "Stripe" "Processa pagamentos"
+    inventory = softwareSystem "Sistema de Estoque" "Reserva itens do pedido"
+    shopswift = softwareSystem "ShopSwift Checkout" {
+      bff = container "Checkout BFF" "Atende a interface de checkout" "Node.js / Express"
+      api = container "Order API" "Aplica regras de pedido" "Java / Spring Boot"
+      db = container "Order Database" "Armazena pedidos e carrinhos" "PostgreSQL"
+      cache = container "Session Cache" "Armazena sessões temporárias" "Redis"
+      worker = container "Payment Worker" "Recebe eventos de pagamento" "Python"
+    }
+
+    customer -> bff "Envia checkout" "JSON/HTTPS"
+    bff -> api "Envia dados do pedido" "gRPC"
+    api -> db "Lê e grava pedidos" "JDBC"
+    api -> cache "Lê e grava sessões" "RESP/TCP"
+    api -> inventory "Reserva itens" "SOAP/XML"
+    api -> stripe "Solicita pagamento" "HTTPS"
+    stripe -> worker "Envia eventos de pagamento" "Webhook HTTPS"
+    worker -> api "Atualiza o estado do pedido" "JSON/HTTPS"
+  }
+  views {
+    container shopswift "Containers" {
+      include *
+      autoLayout
+    }
+  }
+}`,
+          mermaid: `C4Container
+  title Contêineres — ShopSwift Checkout
+  Person(customer, "Cliente", "Finaliza compras na loja")
+  System_Ext(stripe, "Stripe", "Processa pagamentos")
+  System_Ext(inventory, "Sistema de Estoque", "Reserva itens do pedido")
+  System_Boundary(shopswift, "ShopSwift Checkout") {
+    Container(bff, "Checkout BFF", "Node.js / Express", "Atende a interface de checkout")
+    Container(api, "Order API", "Java / Spring Boot", "Aplica regras de pedido")
+    ContainerDb(db, "Order Database", "PostgreSQL", "Armazena pedidos e carrinhos")
+    ContainerDb(cache, "Session Cache", "Redis", "Armazena sessões temporárias")
+    Container(worker, "Payment Worker", "Python", "Recebe eventos de pagamento")
+  }
+
+  Rel(customer, bff, "Envia checkout", "JSON/HTTPS")
+  Rel(bff, api, "Envia dados do pedido", "gRPC")
+  Rel(api, db, "Lê e grava pedidos", "JDBC")
+  Rel(api, cache, "Lê e grava sessões", "RESP/TCP")
+  Rel(api, inventory, "Reserva itens", "SOAP/XML")
+  Rel(api, stripe, "Solicita pagamento", "HTTPS")
+  Rel(stripe, worker, "Envia eventos de pagamento", "Webhook HTTPS")
+  Rel(worker, api, "Atualiza o estado do pedido", "JSON/HTTPS")`
+        }
+      }
+    };
+
+    const SYNTAX_NOTES = {
+      plantuml: {
+        badge: `Macros C4 e legenda`,
+        note: `O exemplo usa a biblioteca C4 incluída no PlantUML. SHOW_LEGEND() adiciona a legenda.`
+      },
+      structurizr: {
+        badge: `Modelo único → múltiplas visões`,
+        note: `Criado por Simon Brown, o Structurizr DSL separa o modelo semântico das visões: renomear um contêiner atualiza todos os diagramas derivados automaticamente.`
+      },
+      mermaid: {
+        badge: `Sintaxe experimental`,
+        note: `O suporte a C4 depende da versão do Mermaid embutida na ferramenta. Confira a renderização no destino.`
+      }
+    };
+
+    // ═══ CONSELHEIRO DE DECISÃO ARQUITETURAL ═══
+    const SCENARIOS = [
+      {
+        choice: `ArchiMate (+ Visão de Portfólio Corporativo)`,
+        why: `ArchiMate ajuda a relacionar aplicações a processos, capacidades e objetivos de negócio. Um catálogo pode complementar a visão com responsáveis pelas aplicações.`,
+        bridge: `Use uma visão de paisagem do C4 para mapear os sistemas e suas integrações. Relacione os elementos dos dois modelos conforme o escopo do catálogo.`
+      },
+      {
+        choice: `Modelo C4 — Nível 1 (Contexto) e Nível 2 (Contêineres)`,
+        why: `O contexto identifica pessoas e sistemas externos. O diagrama de contêineres mostra aplicações, bancos de dados, tecnologias e integrações.`,
+        bridge: `Use o contexto para alinhar o escopo. Use contêineres para discutir decisões técnicas com engenharia e operações.`
+      },
+      {
+        choice: `4+1 (Visão de Processo e Física) + C4 Dinâmico / Deployment`,
+        why: `O C4 estático principal não expressa concorrência, sincronização de threads ou latência de hardware. A Visão de Processo do 4+1 (com diagramas de sequência) e os diagramas Dynamic e Deployment do C4 mostram interações e infraestrutura. Use métricas e rastros de execução para investigar a latência.`,
+        bridge: `Em sistemas distribuídos, combine o C2 com um Diagrama Dinâmico numerado para fluxos críticos como checkout ou recuperação de senha.`
+      },
+      {
+        choice: `Código-fonte / IDE ou UML Diagrama de Classes (C4 Nível 4)`,
+        why: `Consulte o código ou gere um diagrama de classes pela IDE para obter assinaturas atualizadas. Mantenha um diagrama de código quando ele explicar um componente que mereça documentação própria.`,
+        bridge: `Mantenha o C3 (Componentes) para explicar responsabilidades macro e aponte o leitor diretamente ao código-fonte para assinaturas.`
+      }
+    ];
+
+    // ═══ ANTIPADRÕES PARA AUDITORIA ═══
+    const ANTIPATTERNS = [
+      {
+        id: `ap1`,
+        title: `Confundir Contêiner C4 com contêiner Docker`,
+        desc: `Desenhar apenas imagens Docker como contêineres e esquecer SPA no navegador, apps móveis ou bancos gerenciados.`,
+        fix: `Represente aplicações e repositórios de dados no diagrama de contêineres. Mostre a infraestrutura Docker na visão de implantação.`
+      },
+      {
+        id: `ap2`,
+        title: `Pular o Diagrama de Contexto (Nível 1)`,
+        desc: `Ir direto para bancos, filas e microsserviços sem mostrar atores humanos e sistemas externos.`,
+        fix: `Crie primeiro o C1 como âncora de alinhamento para stakeholders técnicos e de negócio.`
+      },
+      {
+        id: `ap3`,
+        title: `Componentes genéricos ou “dump de pastas”`,
+        desc: `Caixas chamadas “Utils”, “Helpers” ou “Business Logic” sem responsabilidade explícita.`,
+        fix: `Dê a cada componente um nome claro e descreva sua responsabilidade em uma frase.`
+      },
+      {
+        id: `ap4`,
+        title: `Setas sem verbo nem protocolo`,
+        desc: `Conexões sem direção clara, sem descrição da interação ou omitindo protocolos em fronteiras de rede.`,
+        fix: `Rotule toda seta com direção, ação e tecnologia nas chamadas entre contêineres (ex.: “Consulta saldo [REST/JSON]”).`
+      },
+      {
+        id: `ap5`,
+        title: `Desenhar Nível 4 (Código) à mão em ferramenta de desenho`,
+        desc: `Manter diagramas de classes estáticos no Miro ou Lucidchart junto com diagramas de alto nível.`,
+        fix: `Gere visões de código sob demanda e versione os diagramas de contexto e contêineres junto ao código.`
+      },
+      {
+        id: `ap6`,
+        title: `Diagramas sem legenda nem dono no repositório`,
+        desc: `Diagramas sem chave visual ou responsável por atualizá-los quando a arquitetura mudar.`,
+        fix: `Inclua uma legenda, indique quem mantém o diagrama e associe sua revisão às mudanças de arquitetura.`
+      }
+    ];
+
+    // Estado atual
+    let currentLabCase = `banking`;
+    let currentLabSyntax = `plantuml`;
+    let currentNodeIndex = 0;
+
+    // ═══ HANDLER SEÇÃO 1: AD-HOC VS C4 ═══
+    function setProblemMode(mode) {
+      const adhocLayer = document.getElementById('layer-adhoc');
+      const cleanLayer = document.getElementById('layer-c4-clean');
+      const btnAdhoc = document.getElementById('btn-adhoc');
+      const btnStruct = document.getElementById('btn-structured');
+      const titleEl = document.getElementById('adhoc-title');
+      const capEl = document.getElementById('adhoc-caption');
+      if (!adhocLayer || !cleanLayer || !btnAdhoc || !btnStruct || !titleEl || !capEl) return;
+
+      btnAdhoc.setAttribute('aria-pressed', String(mode === 'adhoc'));
+      btnStruct.setAttribute('aria-pressed', String(mode !== 'adhoc'));
+      if (mode === 'adhoc') {
+        adhocLayer.style.display = 'block';
+        cleanLayer.style.display = 'none';
+        btnAdhoc.classList.add('is-selected');
+        btnStruct.classList.remove('is-selected');
+        titleEl.textContent = `Modo Ad-Hoc: Quadro Branco Sem Semântica`;
+        capEl.textContent = `Sem fronteira de sistema nem rótulos de protocolo, o diagrama obriga o autor a estar na sala para explicá-lo.`;
+      } else {
+        adhocLayer.style.display = 'none';
+        cleanLayer.style.display = 'block';
+        btnAdhoc.classList.remove('is-selected');
+        btnStruct.classList.add('is-selected');
+        titleEl.textContent = `Modo C4: Fronteira, Tecnologias e Fluxo Explícito`;
+        capEl.textContent = `Fica imediato para qualquer membro do time que o reembolso passa pela Order API (Java/Spring Boot) e aciona estorno REST no Stripe.`;
+      }
+    }
+
+    // ═══ HANDLERS SEÇÃO 3: SCROLLYTELLING ENGINE ═══
+    function buildScrollySteps() {
+      const stepsEl = document.getElementById('scrolly-steps');
+      if (!stepsEl) return;
+      stepsEl.innerHTML = '';
+      STEPS.forEach((s, i) => {
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}">` +
+            `<article class="step-card">` +
+              `<div class="step-idx">Passo ${i + 1} / ${STEPS.length} · ${s.kicker}</div>` +
+              `<h3>${s.title}</h3>` +
+              `<p>${s.body}</p>` +
+              `<div class="step-audience">Público: ${s.audience}</div>` +
+            `</article>` +
+          `</div>`
+        );
+      });
+    }
+
+    function renderGraphic(i) {
+      const step = STEPS[i];
+      if (!step) return;
+
+      const kickerEl = document.getElementById('scrolly-kicker');
+      const titleEl = document.getElementById('scrolly-title');
+      const qEl = document.getElementById('scrolly-question');
+      const audEl = document.getElementById('scrolly-audience');
+      if (kickerEl) kickerEl.textContent = step.kicker;
+      if (titleEl) titleEl.textContent = step.title;
+      if (qEl) qEl.textContent = step.question;
+      if (audEl) audEl.textContent = step.audience;
+
+      for (let idx = 0; idx < STEPS.length; idx++) {
+        const layer = document.getElementById(`viz-step-${idx}`);
+        if (layer) {
+          if (idx === i) {
+            layer.classList.remove('is-hidden');
+          } else {
+            layer.classList.add('is-hidden');
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-level-btn]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(Number(btn.dataset.levelBtn) === i));
+        if (Number(btn.dataset.levelBtn) === i) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+    }
+
+    function activateStep(i) {
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach((n, idx) => {
+        if (idx === i) n.classList.add('is-active');
+        else n.classList.remove('is-active');
+      });
+      renderGraphic(i);
+    }
+
+    function jumpToStep(i) {
+      activateStep(i);
+      const target = document.querySelector(`.scrolly .step[data-step="${i}"]`);
+      if (target && !window.matchMedia('(max-width: 820px)').matches) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'center' });
+      }
+    }
+
+    // ═══ HANDLERS SEÇÃO 4: DIAGRAM-AS-CODE LAB ═══
+    function renderLab() {
+      const dataset = LAB_DATA[currentLabCase];
+      if (!dataset) return;
+
+      const nodesContainer = document.getElementById('lab-nodes');
+      if (nodesContainer) {
+        nodesContainer.innerHTML = '';
+        dataset.nodes.forEach((n, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `node-btn${idx === currentNodeIndex ? ' is-selected' : ''}`;
+          btn.onclick = function () { selectLabNode(idx); };
+          btn.innerHTML = `<span class="node-type">${n.type}</span>` +
+                          `<span class="node-title">${n.name}</span>` +
+                          `<span class="node-tech">${n.tech}</span>`;
+          nodesContainer.appendChild(btn);
+        });
+      }
+
+      const activeNode = dataset.nodes[currentNodeIndex] || dataset.nodes[0];
+      const inspName = document.getElementById('insp-name');
+      const inspDesc = document.getElementById('insp-desc');
+      const inspType = document.getElementById('insp-type');
+      const inspTech = document.getElementById('insp-tech');
+      if (inspName) inspName.textContent = activeNode.name;
+      if (inspDesc) inspDesc.textContent = activeNode.desc;
+      if (inspType) inspType.textContent = activeNode.type;
+      if (inspTech) inspTech.textContent = activeNode.tech;
+
+      const codeEl = document.getElementById('lab-code');
+      const codeTitle = document.getElementById('code-title');
+      const codeBadge = document.getElementById('code-badge');
+      const syntaxNote = document.getElementById('syntax-note');
+      const meta = SYNTAX_NOTES[currentLabSyntax];
+
+      if (codeEl) codeEl.textContent = dataset.code[currentLabSyntax] || '';
+      if (codeTitle) codeTitle.textContent = `${currentLabSyntax.toUpperCase()} · ${currentLabCase === 'banking' ? 'Internet Banking' : 'ShopSwift Checkout'}`;
+      if (codeBadge && meta) codeBadge.textContent = meta.badge;
+      if (syntaxNote && meta) syntaxNote.textContent = meta.note;
+    }
+
+    function setLabCase(caseId) {
+      currentLabCase = caseId;
+      currentNodeIndex = 0;
+      document.querySelectorAll('[data-case]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.case === caseId));
+        if (b.dataset.case === caseId) b.classList.add('is-selected');
+        else b.classList.remove('is-selected');
+      });
+      renderLab();
+    }
+
+    function setLabSyntax(syntaxId) {
+      currentLabSyntax = syntaxId;
+      document.querySelectorAll('[data-syntax]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.syntax === syntaxId));
+        if (b.dataset.syntax === syntaxId) b.classList.add('is-selected');
+        else b.classList.remove('is-selected');
+      });
+      renderLab();
+    }
+
+    function selectLabNode(idx) {
+      currentNodeIndex = idx;
+      renderLab();
+    }
+
+    // ═══ HANDLER SEÇÃO 5: CONSELHEIRO DE VISÃO ═══
+    function selectScenario(idx) {
+      const sc = SCENARIOS[idx];
+      if (!sc) return;
+      document.querySelectorAll('.scenario-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.sc) === idx));
+        if (Number(b.dataset.sc) === idx) b.classList.add('is-selected');
+        else b.classList.remove('is-selected');
+      });
+      const choiceEl = document.getElementById('adv-choice');
+      const whyEl = document.getElementById('adv-why');
+      const bridgeEl = document.getElementById('adv-bridge');
+      if (choiceEl) choiceEl.textContent = sc.choice;
+      if (whyEl) whyEl.textContent = sc.why;
+      if (bridgeEl) bridgeEl.textContent = sc.bridge;
+    }
+
+    // ═══ HANDLERS SEÇÃO 6: AUDITORIA DE ANTIPADRÕES ═══
+    function buildAuditChecklist() {
+      const container = document.getElementById('audit-items');
+      if (!container) return;
+      container.innerHTML = '';
+      ANTIPATTERNS.forEach((ap) => {
+        const label = document.createElement('label');
+        label.className = 'audit-item';
+        label.setAttribute('for', ap.id);
+        label.innerHTML =
+          `<input type="checkbox" id="${ap.id}" onchange="updateAuditScore()">` +
+          `<span>` +
+            `<span class="audit-item-title">${ap.title}</span>` +
+            `<span class="audit-item-desc">${ap.desc}</span>` +
+          `</span>`;
+        container.appendChild(label);
+      });
+      updateAuditScore();
+    }
+
+    function updateAuditScore() {
+      const checked = [];
+      ANTIPATTERNS.forEach((ap) => {
+        const cb = document.getElementById(ap.id);
+        const row = cb ? cb.closest('.audit-item') : null;
+        if (cb && cb.checked) {
+          checked.push(ap);
+          if (row) row.classList.add('is-checked');
+        } else if (row) {
+          row.classList.remove('is-checked');
+        }
+      });
+
+      const scoreEl = document.getElementById('audit-score');
+      const badgeEl = document.getElementById('audit-badge');
+      const summaryEl = document.getElementById('audit-summary');
+      const listEl = document.getElementById('audit-action-list');
+
+      scoreEl.textContent = `${checked.length} de ${ANTIPATTERNS.length}`;
+      badgeEl.textContent = checked.length ? 'Revisão pendente' : 'Nenhum item marcado';
+      badgeEl.classList.toggle('is-positive', !checked.length);
+      summaryEl.textContent = checked.length
+        ? 'Confira as ações sugeridas para os itens marcados.'
+        : 'Marque os itens que você encontrou para ver ações de revisão.';
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        if (checked.length === 0) {
+          const li = document.createElement('li');
+          li.textContent = `Revise os diagramas quando uma mudança afetar as decisões que eles documentam.`;
+          listEl.appendChild(li);
+        } else {
+          checked.forEach((ap) => {
+            const li = document.createElement('li');
+            li.textContent = ap.fix;
+            listEl.appendChild(li);
+          });
+        }
+      }
+    }
+
+    // ═══ INICIALIZAÇÃO SEGURA ═══
+    document.addEventListener('DOMContentLoaded', function () {
+      buildScrollySteps();
+      activateStep(0);
+      renderLab();
+      selectScenario(0);
+      buildAuditChecklist();
+
+      const compact = window.matchMedia('(max-width: 820px)');
+      const observer = new IntersectionObserver((entries) => {
+        if (compact.matches) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) activateStep(Number(entry.target.dataset.step));
+        }
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      document.querySelectorAll('.scrolly .step').forEach((step) => observer.observe(step));
+    });
+  </script>
+</body>
+</html>
